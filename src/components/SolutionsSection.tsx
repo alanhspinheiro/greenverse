@@ -1,15 +1,13 @@
 import * as React from 'react';
-import { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  ArrowUpRight, ArrowRight, Eye, CheckCircle2, 
+  ArrowUpRight, ArrowRight, CheckCircle2, 
   HardHat, Leaf, Building2, Cpu, Truck, Briefcase,
-  Layers, Search, Sparkles, PhoneCall, ChevronRight, ChevronDown,
-  ExternalLink, Check, X, Target, PanelRightOpen
+  Layers, Search, PhoneCall, ChevronRight, ChevronLeft, ChevronDown,
+  Check, X, Target, PanelRightOpen, Clock, ShieldCheck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { SERVICES } from '../constants';
@@ -235,52 +233,158 @@ export const getAreaForService = (serviceId: string): StrategicArea => {
   return STRATEGIC_AREAS.find((area) => area.serviceIds.includes(serviceId)) || STRATEGIC_AREAS[0];
 };
 
-// Tags helper for every service
+// Structured Compliance & SLA metadata for all 30 corporate services
+export interface ServiceComplianceMeta {
+  sla: string;
+  complianceTags: string[];
+}
+
+export const SERVICE_COMPLIANCE_META: Record<string, ServiceComplianceMeta> = {
+  // 01 - Engenharia & Infraestrutura
+  'engenharia-industrial': {
+    sla: 'SLA Crítico 24h',
+    complianceTags: ['NR-13 & ASME', 'ART CREA', 'Laudo END'],
+  },
+  'infraestrutura-engenharia': {
+    sla: 'Gestão Turnkey',
+    complianceTags: ['ABNT NBR', 'EVTEA / PPP', 'Segurança NR-18'],
+  },
+  'construcao': {
+    sla: 'Cronograma Fechado',
+    complianceTags: ['PBQP-H / ISO 9001', 'NR-18 & NR-35', 'ART Obra'],
+  },
+  'construcao-sustentavel': {
+    sla: 'Auditoria Verde',
+    complianceTags: ['LEED & AQUA-HQE', 'ISO 14001', 'Eficiência Hídrica'],
+  },
+  'gestao-obras': {
+    sla: 'Report Semanal',
+    complianceTags: ['PMBOK / BIM', 'QSMS / ISO 9001', 'As-Built'],
+  },
+  'terraplanagem': {
+    sla: 'Mobilização Ágil',
+    complianceTags: ['Normas DNIT', 'Controle Tecnológico', 'Licença Ambiental'],
+  },
+  'retrofit': {
+    sla: 'Obra Assistida',
+    complianceTags: ['NBR 16280', 'Eficiência PROCEL', 'AVCB / CLCB'],
+  },
+  'instalacoes-eletricas': {
+    sla: 'Plantão Técnico',
+    complianceTags: ['NR-10 & NBR 5410', 'SPDA NBR 5419', 'Laudo RTI'],
+  },
+  'instalacoes-hidraulicas': {
+    sla: 'SLA Emergencial',
+    complianceTags: ['NBR 5626 / 13714', 'AVCB Bombeiros', 'Estanqueidade'],
+  },
+  'barragens-infraestrutura-hidrica': {
+    sla: 'Monitoramento 24/7',
+    complianceTags: ['PNSB Lei 12.334', 'PAEBM / ANA', 'Inspeção Segurança'],
+  },
+
+  // 02 - Ambiental & ESG
+  'licenciamento': {
+    sla: 'SLA Regulatório',
+    complianceTags: ['GRI / IFRS S1-S2', 'LP / LI / LO', 'ISO 14001'],
+  },
+  'residuos': {
+    sla: 'Coleta Programada',
+    complianceTags: ['PNRS Lei 12.305', 'MTR & CDF', 'Logística Reversa'],
+  },
+  'ete-tratamento-esgoto': {
+    sla: 'Operação 24/7',
+    complianceTags: ['CONAMA 430', 'Outorga Hídrica', 'Reúso Certificado'],
+  },
+  'mercado-livre-energia': {
+    sla: 'Gestão Mensal',
+    complianceTags: ['CCEE & ANEEL', 'Certificado I-REC', 'Auditoria Fatura'],
+  },
+  'servicos-ambientais-nr13-instalacoes': {
+    sla: 'Emissão Ágil',
+    complianceTags: ['CONAMA / ABNT', 'Laudo ART/CRQ', 'Auditoria Ambiental'],
+  },
+
+  // 03 - Facilities, Segurança & Operações
+  'seguranca': {
+    sla: 'Operação 24/7',
+    complianceTags: ['Polícia Federal', 'CFTV & Biometria', 'Pronta Resposta'],
+  },
+  'facilities': {
+    sla: 'Atendimento < 4h',
+    complianceTags: ['ISO 41001', 'SLA Multi-Site', 'KPIs Tempo Real'],
+  },
+  'servicos-gerais': {
+    sla: 'Cobertura Contínua',
+    complianceTags: ['NR-06 & NR-32', 'Checklist Diário', 'Conformidade CLT'],
+  },
+  'pmoc-climatizacao': {
+    sla: 'Preventiva Mensal',
+    complianceTags: ['Lei 13.589 PMOC', 'ANVISA RE 09', 'ART Mecânica'],
+  },
+  'pintura-predial': {
+    sla: 'Cronograma Fechado',
+    complianceTags: ['NR-35 Altura', 'NR-18 Balancim', 'Garantia Técnica'],
+  },
+  'paisagismo': {
+    sla: 'Manutenção Contínua',
+    complianceTags: ['PRAD / APP', 'Poda Técnica', 'Manejo Ecológico'],
+  },
+  'pragas': {
+    sla: 'Resposta < 24h',
+    complianceTags: ['RDC ANVISA 622', 'CIP Certificado', 'Laudo Sanitário'],
+  },
+
+  // 04 - Logística & Transporte
+  'logistica': {
+    sla: 'OTIF ≥ 98%',
+    complianceTags: ['ANTT / SASSMAQ', 'Rastreio Satelital', 'Seguro Carga'],
+  },
+  'porto-seco': {
+    sla: 'Operação Contínua',
+    complianceTags: ['Receita Federal', 'ISO 28000', 'Regime EADI'],
+  },
+  'gestao-aeroportuaria': {
+    sla: 'SLA Turnaround',
+    complianceTags: ['RBAC / ANAC', 'ISAGO / IATA', 'Segurança AVSEC'],
+  },
+
+  // 05 - Tecnologia & Inteligência
+  'tecnologia-da-informacao': {
+    sla: 'Uptime 99,9%',
+    complianceTags: ['LGPD & ISO 27001', 'SOC / NOC 24/7', 'Cloud & IA'],
+  },
+  'projetos': {
+    sla: 'Entrega 48h–72h',
+    complianceTags: ['ANAC RBAC-E 94', 'DECEA / SARPAS', 'RTK Precisão cm'],
+  },
+
+  // 06 - Gestão Corporativa, Governança & Compliance
+  'administracao': {
+    sla: 'SLA Executivo',
+    complianceTags: ['Governança C-Level', 'Auditoria COSO', 'KPIs & OKRs'],
+  },
+  'compliance': {
+    sla: 'Canal 24/7',
+    complianceTags: ['Lei 12.846', 'ISO 37001 / 37301', 'Due Diligence'],
+  },
+  'gestao-imobiliaria': {
+    sla: 'Gestão de Portfólio',
+    complianceTags: ['Due Diligence', 'AVCB & Habite-se', 'Vistoria Técnica'],
+  },
+};
+
+export const getServiceComplianceMeta = (id: string): ServiceComplianceMeta => {
+  return (
+    SERVICE_COMPLIANCE_META[id] || {
+      sla: 'SLA Dedicado',
+      complianceTags: ['Normas ABNT', 'Conformidade Legal', 'Laudo Técnico'],
+    }
+  );
+};
+
+// Tags helper for every service (exposes Compliance & SLA tags for search and cards)
 export const getTagsForService = (id: string): string[] => {
-  const map: Record<string, string[]> = {
-    // 01 - Engenharia & Infraestrutura
-    'engenharia-industrial': ['Adequação Mecânica NR-13', 'Caldeiras e Vasos', 'Inspeção Técnica'],
-    'infraestrutura-engenharia': ['Infraestrutura Pesada', 'Obras de Arte', 'Drenagem & Redes'],
-    'construcao': ['Construção Civil', 'Montagens Industriais', 'Turnkey'],
-    'construcao-sustentavel': ['LEED & AQUA-HQE', 'Eficiência Hídrica', 'Materiais Verdes'],
-    'gestao-obras': ['Fiscalização Técnica', 'Controle de Cronograma', 'Gestão de Custos'],
-    'terraplanagem': ['Movimentação de Solo', 'Pavimentação Asfáltica', 'Drenagem'],
-    'retrofit': ['Modernização Predial', 'Eficiência Energética', 'Atualização Estrutural'],
-    'instalacoes-eletricas': ['Média e Alta Tensão', 'Subestações', 'Quadros & Painéis'],
-    'instalacoes-hidraulicas': ['Redes de Distribuição', 'Sistemas de Bombeamento', 'Prevenção de Incêndio'],
-    'barragens-infraestrutura-hidrica': ['Segurança de Barragens', 'Obras Hidráulicas', 'Controle de Cheias'],
-
-    // 02 - Ambiental & ESG
-    'licenciamento': ['Padrões ESG (GRI/IFRS)', 'LP, LI e LO', 'Conformidade Legal'],
-    'residuos': ['PGRS Corporativo', 'Logística Reversa', 'Coleta & Destinação'],
-    'ete-tratamento-esgoto': ['Tratamento de Efluentes', 'Reúso de Água', 'Conformidade CONAMA'],
-    'mercado-livre-energia': ['Migração ACL', 'Energia Renovável', 'Gestão de Fatura & I-REC'],
-    'servicos-ambientais-nr13-instalacoes': ['Laudos de Conformidade', 'Licenciamento Ambiental', 'Auditoria Ambiental'],
-
-    // 03 - Facilities, Segurança & Operações
-    'seguranca': ['Vigilância Patrimonial', 'Controle Eletrônico', 'Monitoramento 24/7'],
-    'facilities': ['Gestão Predial Integrada', 'SLA Centralizado', 'Operações Contínuas'],
-    'servicos-gerais': ['Conservação & Limpeza', 'Higienização Técnica', 'Apoio Operacional'],
-    'pmoc-climatizacao': ['PMOC Conforme Lei 13.589', 'Qualidade do Ar', 'Manutenção Climatização'],
-    'pintura-predial': ['Pintura em Altura (NR-35)', 'Tratamento de Fachadas', 'Impermeabilização'],
-    'paisagismo': ['Manutenção Verde', 'Projetos Paisagísticos', 'PRAD & Conservação'],
-    'pragas': ['CIP Integrado', 'Auditoria Sanitária', 'Laudos ANVISA'],
-
-    // 04 - Logística & Transporte
-    'logistica': ['Cargas Especiais', 'Frota Dedicada', 'Rastreamento & Supply'],
-    'porto-seco': ['Operações Aduaneiras', 'Entreposto Tributário', 'Cross-Docking'],
-    'gestao-aeroportuaria': ['Ground Handling', 'Operações de Pátio', 'Normas ANAC'],
-
-    // 05 - Tecnologia & Inteligência
-    'tecnologia-da-informacao': ['Software & IA', 'Cloud & Cibersegurança', 'Adequação LGPD'],
-    'projetos': ['Drones & UAVs', 'Mapeamento 2D/3D', 'Monitoramento Aéreo'],
-
-    // 06 - Gestão Corporativa, Governança & Compliance
-    'administracao': ['Diretoria & BPO', 'Governança Corporativa', 'Auditoria Operacional'],
-    'compliance': ['Blindagem Jurídica', 'Due Diligence', 'Canal de Denúncias'],
-    'gestao-imobiliaria': ['Gestão Corporativa', 'Gestão de Ativos', 'Contratos & Ocupação'],
-  };
-  return map[id] || ['Gestão Técnica', 'Conformidade', 'Execução Especializada'];
+  return getServiceComplianceMeta(id).complianceTags;
 };
 
 // Component that highlights matched keywords inside any text
@@ -392,20 +496,19 @@ export const getMatchReason = (service: typeof SERVICES[0], query: string) => {
 
 export const SolutionsSection: React.FC = () => {
   const { t } = useLanguage();
-  // Default to the first strategic category ('engenharia-infraestrutura') to avoid wall-of-text / infinite scroll
   const [selectedAreaId, setSelectedAreaId] = useState<string>(STRATEGIC_AREAS[0].id);
-  // While searching, default to searching across all 6 categories unless user narrows by clicking a tab
   const [searchAreaFilter, setSearchAreaFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [previewService, setPreviewService] = useState<typeof SERVICES[0] | null>(null);
   const [expandedPillars, setExpandedPillars] = useState<Record<number, boolean>>({ 0: true, 1: true });
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const isSearchActive = Boolean(searchQuery.trim());
   const effectiveAreaId = isSearchActive ? searchAreaFilter : selectedAreaId;
 
   // Open side drawer and auto-expand first 2 pillars (plus any pillar matching active search query)
-  const openServiceDrawer = (service: typeof SERVICES[0]) => {
-    const q = searchQuery.toLowerCase().trim();
+  const openServiceDrawer = (service: typeof SERVICES[0], overrideQuery?: string) => {
+    const q = (overrideQuery ?? searchQuery).toLowerCase().trim();
     const initialExpanded: Record<number, boolean> = {};
     (service.details || []).forEach((group: any, idx: number) => {
       const matchesGroup =
@@ -420,6 +523,49 @@ export const SolutionsSection: React.FC = () => {
     setPreviewService(service);
   };
 
+  // Listen for external open-service-drawer events (e.g. from Hero Search) to avoid page switch
+  useEffect(() => {
+    const handleExternalOpen = (e: Event) => {
+      const customEvent = e as CustomEvent<{ serviceId?: string; query?: string }>;
+      const serviceId = customEvent.detail?.serviceId;
+      if (!serviceId) return;
+      const found = SERVICES.find((s) => s.id === serviceId);
+      if (!found) return;
+      const area = getAreaForService(found.id);
+      setSelectedAreaId(area.id);
+      setSearchAreaFilter('all');
+      if (customEvent.detail?.query) {
+        setSearchQuery(customEvent.detail.query);
+      }
+      openServiceDrawer(found, customEvent.detail?.query);
+    };
+
+    window.addEventListener('greenverse:open-service-drawer', handleExternalOpen);
+    return () => window.removeEventListener('greenverse:open-service-drawer', handleExternalOpen);
+  }, []);
+
+  // Keyboard shortcut "/" focuses the services instant search bar when outside text inputs
+  useEffect(() => {
+    const handleSlashShortcut = (e: KeyboardEvent) => {
+      if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        const sectionEl = document.getElementById('servicos');
+        if (sectionEl) {
+          const rect = sectionEl.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            e.preventDefault();
+            searchInputRef.current?.focus();
+          }
+        }
+      }
+    };
+    window.addEventListener('keydown', handleSlashShortcut);
+    return () => window.removeEventListener('keydown', handleSlashShortcut);
+  }, []);
+
   // Active strategic area data
   const activeArea = useMemo(() => {
     return STRATEGIC_AREAS.find((a) => a.id === effectiveAreaId) || null;
@@ -433,8 +579,10 @@ export const SolutionsSection: React.FC = () => {
       const area = getAreaForService(service.id);
       const matchTitle = service.title.toLowerCase().includes(q);
       const matchDesc = service.description.toLowerCase().includes(q);
-      const tags = getTagsForService(service.id);
-      const matchTags = tags.some((tag) => tag.toLowerCase().includes(q));
+      const meta = getServiceComplianceMeta(service.id);
+      const matchTags =
+        meta.sla.toLowerCase().includes(q) ||
+        meta.complianceTags.some((tag) => tag.toLowerCase().includes(q));
       const matchDetails = service.details?.some((d: any) =>
         d.category?.toLowerCase().includes(q) ||
         d.items?.some((it: string) => it.toLowerCase().includes(q))
@@ -471,8 +619,10 @@ export const SolutionsSection: React.FC = () => {
         if (areaSelfMatch) return true;
         const matchTitle = s.title.toLowerCase().includes(q);
         const matchDesc = s.description.toLowerCase().includes(q);
-        const tags = getTagsForService(s.id);
-        const matchTags = tags.some((t) => t.toLowerCase().includes(q));
+        const meta = getServiceComplianceMeta(s.id);
+        const matchTags =
+          meta.sla.toLowerCase().includes(q) ||
+          meta.complianceTags.some((t) => t.toLowerCase().includes(q));
         const matchDetails = s.details?.some((d: any) =>
           d.category?.toLowerCase().includes(q) ||
           d.items?.some((it: string) => it.toLowerCase().includes(q))
@@ -512,8 +662,10 @@ export const SolutionsSection: React.FC = () => {
 
       const matchTitle = service.title.toLowerCase().includes(q);
       const matchDesc = service.description.toLowerCase().includes(q);
-      const tags = getTagsForService(service.id);
-      const matchTags = tags.some((tag) => tag.toLowerCase().includes(q));
+      const meta = getServiceComplianceMeta(service.id);
+      const matchTags =
+        meta.sla.toLowerCase().includes(q) ||
+        meta.complianceTags.some((tag) => tag.toLowerCase().includes(q));
       const matchDetails = service.details?.some((d: any) =>
         d.category?.toLowerCase().includes(q) ||
         d.items?.some((it: string) => it.toLowerCase().includes(q))
@@ -627,25 +779,27 @@ export const SolutionsSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* HYBRID NAVIGATION ARCHITECTURE: Instant Search + 6 Category Tabs */}
+        {/* HYBRID CONTROL BAR: Instant Search + Category Tabs (Instant Filtering) */}
         <div className="mb-8 rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs">
-          {/* Top Row: Instant Search Input + Live Results Count */}
-          <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-4">
-            <div className="relative flex-1 flex items-center bg-background rounded-xl border border-border focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/10 transition-all px-3 py-1.5">
+          {/* Row 1: Instant Search Bar with Shortcut Hint & Live Metrics */}
+          <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-3.5">
+            <div className="relative flex-1 flex items-center bg-background rounded-xl border border-border focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/10 transition-all px-3.5 py-2">
               <Search className="h-4.5 w-4.5 text-primary shrink-0 mr-2.5" />
               <input
+                ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Busca instantânea por serviço, norma técnica ou competência (ex: NR-13, ESG, PGRS, drones, cibersegurança)..."
-                className="w-full bg-transparent py-1.5 text-sm text-foreground placeholder:text-muted-foreground/75 focus:outline-none"
+                placeholder="Filtrar instantaneamente por serviço, norma (NR-13, ISO, LGPD, ANVISA) ou SLA..."
+                className="w-full bg-transparent py-1 text-sm text-foreground placeholder:text-muted-foreground/75 focus:outline-none"
               />
-              {searchQuery && (
+              {searchQuery ? (
                 <button
                   type="button"
                   onClick={() => {
                     setSearchQuery('');
                     setSearchAreaFilter('all');
+                    searchInputRef.current?.focus();
                   }}
                   className="px-2 py-1 ml-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors flex items-center gap-1 text-xs font-medium shrink-0"
                   title="Limpar busca"
@@ -653,42 +807,27 @@ export const SolutionsSection: React.FC = () => {
                   <X className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Limpar</span>
                 </button>
+              ) : (
+                <kbd className="hidden md:inline-flex items-center px-1.5 py-0.5 mr-2 rounded border border-border bg-muted/60 text-[10px] font-mono text-muted-foreground shrink-0">
+                  /
+                </kbd>
               )}
-              <div className="hidden sm:flex items-center gap-1.5 pl-3 ml-2 border-l border-border/80 text-xs font-mono tabular-nums text-muted-foreground shrink-0">
+              <div className="hidden sm:flex items-center gap-1.5 pl-3 ml-1 border-l border-border/80 text-xs font-mono tabular-nums text-muted-foreground shrink-0">
                 <span className={`font-bold ${isSearchActive && filteredServices.length > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-foreground'}`}>
                   {filteredServices.length}
                 </span>
-                <span>{filteredServices.length === 1 ? 'serviço' : 'serviços'}</span>
+                <span>
+                  {filteredServices.length === 1 ? 'serviço' : 'serviços'}
+                  {isSearchActive ? ` · ${matchingAreasCount} cat.` : ''}
+                </span>
               </div>
             </div>
-
-            {/* Secondary Catalog Toggle (when not searching) */}
-            {!isSearchActive && (
-              <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSelectedAreaId(
-                      selectedAreaId === 'all' ? STRATEGIC_AREAS[0].id : 'all'
-                    )
-                  }
-                  className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
-                    selectedAreaId === 'all'
-                      ? 'bg-primary text-primary-foreground border-primary shadow-2xs'
-                      : 'bg-background hover:bg-muted text-foreground/80 border-border'
-                  }`}
-                >
-                  <Layers className="h-3.5 w-3.5" />
-                  <span>{selectedAreaId === 'all' ? 'Exibindo Todos (30)' : 'Ver Todos (30)'}</span>
-                </button>
-              </div>
-            )}
           </div>
 
-          {/* Quick Filter Suggestions */}
+          {/* Row 2: Quick Norm & SLA Shortcuts */}
           <div className="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-border/60 text-xs text-muted-foreground">
-            <span className="font-medium text-foreground/75 mr-1">Atalhos de busca:</span>
-            {['NR-13', 'ESG', 'PGRS', 'Facilities', 'PMOC', 'Logística', 'CFTV', 'Drones', 'Compliance'].map((chip) => {
+            <span className="font-medium text-foreground/75 mr-1">Normas & SLA:</span>
+            {['NR-13', 'ISO 14001', 'PGRS', 'PMOC', 'ANVISA', '24/7', 'LGPD', 'ANAC', 'Compliance'].map((chip) => {
               const isSelected = searchQuery.toLowerCase() === chip.toLowerCase();
               return (
                 <button
@@ -707,33 +846,44 @@ export const SolutionsSection: React.FC = () => {
             })}
           </div>
 
-          {/* Category Navigation Tabs (6 Unified Categories) */}
+          {/* Row 3: Category Filter Tabs (Instant Filtering across 6 Categories + Todas) */}
           <div>
-            <div className="flex items-center justify-between gap-2 mb-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <span className="text-xs font-semibold text-muted-foreground">
                 {isSearchActive
-                  ? `Filtrar resultados nas ${matchingAreasCount} categorias correspondentes:`
-                  : 'Navegue por categoria estratégica:'}
+                  ? `Categorias com correspondência (${matchingAreasCount} de ${STRATEGIC_AREAS.length}):`
+                  : 'Abas de categoria (filtragem instantânea):'}
               </span>
 
-              {isSearchActive && (
-                <button
-                  type="button"
-                  onClick={() => setSearchAreaFilter('all')}
-                  className={`text-xs font-semibold px-2.5 py-1 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                    searchAreaFilter === 'all'
-                      ? 'bg-amber-500/20 text-amber-900 dark:text-amber-200 border border-amber-500/40'
-                      : 'text-primary hover:bg-muted'
-                  }`}
-                >
-                  Todos os resultados ({totalMatchesAcrossCatalog})
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  if (isSearchActive) {
+                    setSearchAreaFilter('all');
+                  } else {
+                    setSelectedAreaId(selectedAreaId === 'all' ? STRATEGIC_AREAS[0].id : 'all');
+                  }
+                }}
+                className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                  effectiveAreaId === 'all'
+                    ? isSearchActive
+                      ? 'bg-amber-500/20 text-amber-900 dark:text-amber-200 border-amber-500/40'
+                      : 'bg-primary text-primary-foreground border-primary'
+                    : 'bg-background text-muted-foreground hover:text-foreground border-border/80 hover:bg-muted/60'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>
+                  {isSearchActive
+                    ? `Todas as categorias (${totalMatchesAcrossCatalog})`
+                    : `Todas (${SERVICES.length})`}
+                </span>
+              </button>
             </div>
 
             <div
               role="tablist"
-              aria-label="Categorias estratégicas de serviços"
+              aria-label="Abas de categorias estratégicas de serviços"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
             >
               {STRATEGIC_AREAS.map((area) => {
@@ -748,6 +898,7 @@ export const SolutionsSection: React.FC = () => {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    disabled={isSearchActive && !hasMatches}
                     onClick={() => {
                       if (isSearchActive) {
                         setSearchAreaFilter(isSelected ? 'all' : area.id);
@@ -755,12 +906,12 @@ export const SolutionsSection: React.FC = () => {
                         setSelectedAreaId(area.id);
                       }
                     }}
-                    className={`group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-200 ${
+                    className={`group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-150 ${
                       isSearchActive && !hasMatches
-                        ? 'opacity-40 border-border/40 bg-muted/20 hover:opacity-75'
+                        ? 'opacity-35 border-border/40 bg-muted/20 cursor-not-allowed'
                         : isSelected
                         ? `${area.colorClasses.cardActiveBorder} shadow-2xs`
-                        : 'border-border/70 bg-background hover:bg-muted/50 hover:border-border'
+                        : 'border-border/70 bg-background hover:bg-muted/50 hover:border-border cursor-pointer'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -802,6 +953,7 @@ export const SolutionsSection: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.15 }}
               className="mt-4 pt-3.5 border-t border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"
             >
               <div className="flex items-center gap-2 text-foreground">
@@ -827,7 +979,7 @@ export const SolutionsSection: React.FC = () => {
           )}
         </div>
 
-        {/* ACTIVE CATEGORY CONTEXT HEADER (Compact single band, no giant banner) */}
+        {/* ACTIVE CATEGORY CONTEXT HEADER (Compact single band) */}
         <AnimatePresence mode="wait">
           {activeArea && (
             <motion.div
@@ -835,7 +987,7 @@ export const SolutionsSection: React.FC = () => {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.16 }}
               className="mb-6 p-5 sm:p-6 rounded-2xl border border-border/80 bg-muted/25 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
             >
               <div className="space-y-2 max-w-3xl">
@@ -910,33 +1062,34 @@ export const SolutionsSection: React.FC = () => {
           </div>
         )}
 
-        {/* MODULAR SERVICE CARDS GRID (Shows focused category or search results, click opens Full-Scope Drawer) */}
+        {/* LEAN MODULAR CARDS WITH COMPLIANCE & SLA TAGS (Instant filtering, Drawer on click) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`${effectiveAreaId}-${searchQuery.trim() ? 'search' : 'tab'}`}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
           >
             {filteredServices.map((service, idx) => {
               const Icon = service.icon;
               const area = getAreaForService(service.id);
-              const tags = getTagsForService(service.id);
+              const meta = getServiceComplianceMeta(service.id);
               const matchReason = isSearchActive ? getMatchReason(service, searchQuery) : null;
               const pillarsCount = service.details?.length || 0;
+              const isSlaMatched =
+                isSearchActive && meta.sla.toLowerCase().includes(searchQuery.toLowerCase().trim());
 
               return (
                 <motion.div
-                  key={`${service.id}-${isSearchActive ? 'matched' : 'default'}`}
-                  initial={{ opacity: 0, y: 20, scale: isSearchActive ? 0.98 : 1 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, margin: '-30px' }}
-                  transition={{ 
-                    duration: 0.4, 
-                    delay: (idx % 4) * 0.05, 
-                    ease: [0.21, 0.47, 0.32, 0.98] 
+                  key={service.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.18,
+                    delay: Math.min((idx % 8) * 0.025, 0.15),
+                    ease: [0.16, 1, 0.3, 1],
                   }}
                   className="relative"
                 >
@@ -950,7 +1103,7 @@ export const SolutionsSection: React.FC = () => {
                     />
                   )}
 
-                  {/* Modular Card: Click opens Full Scope Side Drawer */}
+                  {/* Lean Card: Click opens Side Scope Drawer directly */}
                   <Card
                     role="button"
                     tabIndex={0}
@@ -961,7 +1114,7 @@ export const SolutionsSection: React.FC = () => {
                         openServiceDrawer(service);
                       }
                     }}
-                    className={`h-full flex flex-col justify-between p-5 rounded-2xl border bg-card shadow-xs hover:shadow-xl hover:scale-105 relative hover:z-20 transition-all duration-300 ease-out transform-gpu group overflow-hidden z-10 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    className={`h-full flex flex-col justify-between p-4.5 rounded-2xl border bg-card shadow-xs hover:shadow-xl hover:scale-105 relative hover:z-20 transition-all duration-200 ease-out transform-gpu group overflow-hidden z-10 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       isSearchActive
                         ? 'border-amber-500 ring-2 ring-amber-400/60 bg-gradient-to-b from-amber-500/[0.07] via-card to-card shadow-[0_10px_30px_-8px_rgba(245,158,11,0.35)]'
                         : `border-border/80 ${area.colorClasses.cardBorderHover}`
@@ -987,42 +1140,42 @@ export const SolutionsSection: React.FC = () => {
                     <div className="relative z-10">
                       {/* Evident Match Indicator on Matched Cards */}
                       {isSearchActive && matchReason && (
-                        <div className="mb-3 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-950 dark:text-amber-200 text-[11px] font-bold flex items-center justify-between gap-1.5">
-                          <span className="truncate">Correspondência</span>
-                          <span className="text-[10px] font-mono uppercase tracking-wider shrink-0 font-extrabold">
+                        <div className="mb-2.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-950 dark:text-amber-200 text-[10px] font-bold flex items-center justify-between gap-1.5">
+                          <span className="truncate">Resultado correspondente</span>
+                          <span className="font-mono uppercase tracking-wider shrink-0 font-extrabold">
                             {matchReason.type}
                           </span>
                         </div>
                       )}
 
-                      {/* Top row: Clean typographic category metadata + Drawer trigger icon */}
+                      {/* Top row: Category label + SLA indicator */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className={`text-xs font-medium truncate ${area.colorClasses.iconText}`}>
+                        <span className={`text-[11px] font-semibold truncate ${area.colorClasses.iconText}`}>
                           {area.number} · {area.badgeLabel}
                         </span>
 
                         <span
-                          className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all shrink-0 ${
-                            isSearchActive
-                              ? 'bg-amber-500 text-slate-950 shadow-xs'
-                              : 'bg-muted/60 group-hover:bg-primary group-hover:text-white text-muted-foreground'
+                          className={`inline-flex items-center gap-1 text-[10px] font-mono tabular-nums font-semibold px-2 py-0.5 rounded-md border shrink-0 ${
+                            isSlaMatched
+                              ? 'bg-amber-500 text-slate-950 border-amber-600 font-extrabold'
+                              : 'bg-muted/60 text-foreground/80 border-border/70'
                           }`}
-                          aria-hidden="true"
                         >
-                          <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                          <Clock className="h-3 w-3 shrink-0 opacity-75" />
+                          <HighlightText text={meta.sla} query={searchQuery} />
                         </span>
                       </div>
 
                       {/* Icon and Title */}
-                      <div className="flex items-start gap-3 mb-2.5">
-                        <div className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
+                      <div className="flex items-start gap-2.5 mb-2">
+                        <div className={`w-8 h-8 rounded-lg shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${
                           isSearchActive
                             ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30'
                             : area.colorClasses.iconBg
                         }`}>
                           <Icon className="h-4 w-4" />
                         </div>
-                        <h3 className={`text-sm sm:text-base font-bold leading-snug transition-colors ${
+                        <h3 className={`text-sm font-bold leading-snug transition-colors ${
                           isSearchActive ? 'text-foreground group-hover:text-amber-600' : area.colorClasses.title
                         }`}>
                           <HighlightText text={service.title} query={searchQuery} />
@@ -1031,9 +1184,9 @@ export const SolutionsSection: React.FC = () => {
 
                       {/* Highlighted Match Snippet Callout (when matched inside technical scope) */}
                       {isSearchActive && matchReason?.inDetails && matchReason.snippet && (
-                        <div className="mb-3 p-2.5 rounded-xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/30 text-[11px]">
+                        <div className="mb-2.5 p-2 rounded-lg bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/30 text-[11px]">
                           <span className="text-[10px] font-mono font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300 block mb-0.5">
-                            No escopo técnico:
+                            Escopo correspondente:
                           </span>
                           <p className="text-foreground/90 font-medium italic line-clamp-2">
                             "<HighlightText text={matchReason.snippet} query={searchQuery} />"
@@ -1041,65 +1194,45 @@ export const SolutionsSection: React.FC = () => {
                         </div>
                       )}
 
-                      {/* Concise 2-line Description */}
-                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-3.5 font-normal">
+                      {/* Lean 2-line Description */}
+                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-3 font-normal">
                         <HighlightText text={service.description} query={searchQuery} />
                       </p>
 
-                      {/* Clean Unboxed Capability Metadata (highlights amber when matched by search) */}
-                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 mb-4 text-[11px] text-muted-foreground">
-                        {tags.slice(0, 3).map((tag, tIdx) => {
+                      {/* Compliance & Regulatory Tags */}
+                      <div className="flex flex-wrap gap-1.5 mb-3.5">
+                        {meta.complianceTags.map((tag, tIdx) => {
                           const isTagMatched = isSearchActive && tag.toLowerCase().includes(searchQuery.toLowerCase().trim());
                           return (
-                            <React.Fragment key={tIdx}>
-                              {tIdx > 0 && <span aria-hidden="true" className="text-border">·</span>}
-                              <span
-                                className={
-                                  isTagMatched
-                                    ? 'bg-amber-500 text-slate-950 font-extrabold px-1.5 py-0.5 rounded'
-                                    : 'font-medium text-foreground/75'
-                                }
-                              >
-                                <HighlightText text={tag} query={searchQuery} />
-                              </span>
-                            </React.Fragment>
+                            <span
+                              key={tIdx}
+                              className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-md border transition-colors ${
+                                isTagMatched
+                                  ? 'bg-amber-500 text-slate-950 font-extrabold border-amber-600 shadow-xs'
+                                  : 'bg-muted/50 text-foreground/80 border-border/60 font-medium'
+                              }`}
+                            >
+                              <ShieldCheck className="h-2.5 w-2.5 shrink-0 opacity-70" />
+                              <HighlightText text={tag} query={searchQuery} />
+                            </span>
                           );
                         })}
                       </div>
                     </div>
 
-                    {/* Modular Card Footer: Primary action opens Drawer for Full Scope */}
-                    <div className="pt-3 border-t border-border/60 flex items-center justify-between gap-2 relative z-10">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openServiceDrawer(service);
-                        }}
-                        className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-all inline-flex items-center gap-1.5 whitespace-nowrap ${
-                          isSearchActive
-                            ? 'bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 text-amber-900 dark:text-amber-200 border-amber-500/40'
-                            : area.colorClasses.ctaButton
-                        }`}
-                      >
+                    {/* Lean Card Footer: Opens Drawer (No Page Switch) */}
+                    <div className="pt-2.5 border-t border-border/60 flex items-center justify-between gap-2 relative z-10">
+                      <span className={`text-xs font-semibold inline-flex items-center gap-1.5 ${area.colorClasses.iconText} group-hover:underline`}>
                         <PanelRightOpen className="h-3.5 w-3.5 shrink-0" />
-                        <span>Escopo Completo</span>
+                        <span>Abrir Escopo</span>
                         {pillarsCount > 0 && (
-                          <span className="text-[10px] font-mono tabular-nums opacity-75">({pillarsCount})</span>
+                          <span className="text-[10px] font-mono tabular-nums text-muted-foreground">
+                            ({pillarsCount})
+                          </span>
                         )}
-                      </button>
+                      </span>
 
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleScrollToContact(service.title);
-                        }}
-                        className="text-xs text-muted-foreground hover:text-primary font-semibold py-1 px-2 rounded-lg hover:bg-muted transition-colors whitespace-nowrap"
-                        title={`Solicitar proposta para ${service.title}`}
-                      >
-                        Solicitar
-                      </button>
+                      <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </div>
                   </Card>
                 </motion.div>
@@ -1153,25 +1286,42 @@ export const SolutionsSection: React.FC = () => {
 
       </div>
 
-      {/* GAVETA LATERAL (DRAWER) PARA O ESCOPO COMPLETO */}
+      {/* DRAWER LATERAL (GAVETA DE ESCOPO) — Sem troca de página */}
       <Sheet open={!!previewService} onOpenChange={(open) => !open && setPreviewService(null)}>
         <SheetContent side="right" className="w-full sm:max-w-xl lg:max-w-2xl p-0 flex flex-col overflow-hidden">
           {previewService && (() => {
             const area = getAreaForService(previewService.id);
-            const tags = getTagsForService(previewService.id);
+            const meta = getServiceComplianceMeta(previewService.id);
             const Icon = previewService.icon;
             const detailsList = previewService.details || [];
             const allExpanded =
               detailsList.length > 0 &&
               detailsList.every((_: any, idx: number) => Boolean(expandedPillars[idx]));
 
+            // In-drawer navigation across services (prev/next within active filtered list or full area)
+            const drawerNavPool =
+              filteredServices.some((s) => s.id === previewService.id)
+                ? filteredServices
+                : SERVICES.filter((s) => area.serviceIds.includes(s.id));
+            const currentIdx = drawerNavPool.findIndex((s) => s.id === previewService.id);
+            const prevService = currentIdx > 0 ? drawerNavPool[currentIdx - 1] : null;
+            const nextService =
+              currentIdx >= 0 && currentIdx < drawerNavPool.length - 1
+                ? drawerNavPool[currentIdx + 1]
+                : null;
+
             return (
               <>
                 {/* Sticky Drawer Header */}
                 <SheetHeader className="p-6 pb-5 border-b border-border/80 bg-muted/20 space-y-3 shrink-0">
-                  <div className="flex items-center gap-2 text-xs font-semibold pr-8">
-                    <span className={area.colorClasses.iconText}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pr-8">
+                    <span className={`text-xs font-semibold ${area.colorClasses.iconText}`}>
                       {area.number} · {area.title}
+                    </span>
+
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono tabular-nums font-semibold px-2.5 py-0.5 rounded-md bg-background border border-border text-foreground">
+                      <Clock className="h-3 w-3 text-primary" />
+                      <HighlightText text={meta.sla} query={searchQuery} />
                     </span>
                   </div>
 
@@ -1189,15 +1339,16 @@ export const SolutionsSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Clean Metadata Highlights */}
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-foreground/80 pt-1">
-                    {tags.map((tag, tIdx) => (
-                      <React.Fragment key={tIdx}>
-                        {tIdx > 0 && <span aria-hidden="true" className="text-border">·</span>}
-                        <span className="font-medium">
-                          <HighlightText text={tag} query={searchQuery} />
-                        </span>
-                      </React.Fragment>
+                  {/* Compliance & Normative Tags inside Drawer */}
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    {meta.complianceTags.map((tag, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-background border border-border/80 text-foreground/85"
+                      >
+                        <ShieldCheck className={`h-3 w-3 shrink-0 ${area.colorClasses.iconText}`} />
+                        <HighlightText text={tag} query={searchQuery} />
+                      </span>
                     ))}
                   </div>
                 </SheetHeader>
@@ -1299,30 +1450,47 @@ export const SolutionsSection: React.FC = () => {
                   )}
                 </div>
 
-                {/* Sticky Drawer Footer Actions */}
-                <div className="p-5 border-t border-border/80 bg-card flex flex-col sm:flex-row gap-3 shrink-0">
+                {/* Sticky Drawer Footer: In-Drawer Navigation + Direct Request CTA (Zero Page Switch) */}
+                <div className="p-5 border-t border-border/80 bg-card flex flex-col gap-3 shrink-0">
                   <Button
                     onClick={() => {
                       const title = previewService.title;
                       setPreviewService(null);
                       handleScrollToContact(title);
                     }}
-                    className="flex-1 font-semibold"
+                    className="w-full font-semibold"
                   >
                     <PhoneCall className="h-4 w-4 mr-2" />
-                    <span>Solicitar Proposta</span>
+                    <span>Solicitar Proposta para {previewService.title}</span>
                   </Button>
 
-                  <Link
-                    to={`/servicos/${previewService.id}`}
-                    onClick={() => setPreviewService(null)}
-                    className="sm:w-auto"
-                  >
-                    <Button variant="outline" className="w-full font-semibold">
-                      <span>Página Completa</span>
-                      <ExternalLink className="h-4 w-4 ml-2" />
-                    </Button>
-                  </Link>
+                  {drawerNavPool.length > 1 && (
+                    <div className="flex items-center justify-between gap-2 pt-1 text-xs">
+                      <button
+                        type="button"
+                        disabled={!prevService}
+                        onClick={() => prevService && openServiceDrawer(prevService)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border/80 font-medium text-foreground/80 hover:bg-muted disabled:opacity-35 disabled:cursor-not-allowed transition-colors max-w-[45%]"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">{prevService ? prevService.title : 'Anterior'}</span>
+                      </button>
+
+                      <span className="text-[11px] font-mono tabular-nums text-muted-foreground shrink-0">
+                        {currentIdx + 1}/{drawerNavPool.length}
+                      </span>
+
+                      <button
+                        type="button"
+                        disabled={!nextService}
+                        onClick={() => nextService && openServiceDrawer(nextService)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-border/80 font-medium text-foreground/80 hover:bg-muted disabled:opacity-35 disabled:cursor-not-allowed transition-colors max-w-[45%]"
+                      >
+                        <span className="truncate">{nextService ? nextService.title : 'Próximo'}</span>
+                        <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </>
             );

@@ -93,12 +93,33 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
     setSelectedIndex(0);
   }, [query]);
 
-  // Handle service selection
+  // Handle service selection: open Side Scope Drawer in-place when on home page
   const handleSelectService = (serviceId: string) => {
+    const activeQuery = query.trim();
     setIsOpen(false);
     setQuery('');
-    navigate(`/servicos/${serviceId}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.pathname === '/') {
+      const el = document.getElementById('servicos');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+      window.dispatchEvent(
+        new CustomEvent('greenverse:open-service-drawer', {
+          detail: { serviceId, query: activeQuery },
+        })
+      );
+    } else {
+      navigate('/');
+      setTimeout(() => {
+        const el = document.getElementById('servicos');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        window.dispatchEvent(
+          new CustomEvent('greenverse:open-service-drawer', {
+            detail: { serviceId, query: activeQuery },
+          })
+        );
+      }, 250);
+    }
     onSelect?.();
   };
 
