@@ -18,6 +18,13 @@ import {
   type ServiceComplianceMeta,
 } from '../data/serviceCatalog';
 
+import imgEngenharia from '../assets/images/area_engenharia_infraestrutura_1797106167449.jpg';
+import imgAmbiental from '../assets/images/area_ambiental_esg_1797106167964.jpg';
+import imgFacilities from '../assets/images/area_facilities_operacoes_1797106165827.jpg';
+import imgLogistica from '../assets/images/area_logistica_transporte_1797106168361.jpg';
+import imgTecnologia from '../assets/images/area_tecnologia_inteligencia_1797106168921.jpg';
+import imgGestao from '../assets/images/area_gestao_corporativa_1797106167774.jpg';
+
 export {
   STRATEGIC_AREAS,
   SERVICE_COMPLIANCE_META,
@@ -26,6 +33,48 @@ export {
   getTagsForService,
 };
 export type { StrategicArea, ServiceComplianceMeta };
+
+const AREA_IMAGES: Record<string, string> = {
+  'engenharia-infraestrutura': imgEngenharia,
+  'ambiental-esg': imgAmbiental,
+  'facilities-seguranca-operacoes': imgFacilities,
+  'logistica-transporte': imgLogistica,
+  'tecnologia-inteligencia': imgTecnologia,
+  'gestao-corporativa-governanca-compliance': imgGestao,
+};
+
+const FEATURED_SERVICE_IDS: Record<string, string[]> = {
+  'engenharia-infraestrutura': [
+    'engenharia-industrial',
+    'infraestrutura-engenharia',
+    'construcao',
+  ],
+  'ambiental-esg': [
+    'licenciamento',
+    'residuos',
+    'energias-renovaveis-eficiencia',
+  ],
+  'facilities-seguranca-operacoes': [
+    'facilities',
+    'seguranca',
+    'manutencao-predial-industrial',
+  ],
+  'logistica-transporte': [
+    'logistica',
+    'porto-seco',
+    'gestao-aeroportuaria',
+  ],
+  'tecnologia-inteligencia': [
+    'tecnologia-da-informacao',
+    'automacao-industrial-empresarial',
+    'inteligencia-dados-bi',
+  ],
+  'gestao-corporativa-governanca-compliance': [
+    'administracao',
+    'gestao-integrada-msp-bpo',
+    'compliance',
+  ],
+};
 
 // Highlights matched keywords cleanly without clutter
 export const HighlightText: React.FC<{ text: string; query: string; className?: string }> = ({
@@ -63,6 +112,56 @@ export const HighlightText: React.FC<{ text: string; query: string; className?: 
   } catch {
     return <span className={className}>{text}</span>;
   }
+};
+
+interface AreaPhotoProps {
+  area: StrategicArea;
+  imageSrc?: string;
+  countLabel: string;
+}
+
+const AreaPhoto: React.FC<AreaPhotoProps> = ({ area, imageSrc, countLabel }) => {
+  const [hasError, setHasError] = useState(false);
+  const AreaIcon = area.icon;
+
+  return (
+    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
+      {/* Fallback styled gradient with category icon (Zero-Broken-Image Policy) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-emerald-950 flex items-center justify-center"
+      >
+        <AreaIcon className="h-10 w-10 text-white/25" />
+      </div>
+
+      {imageSrc && !hasError && (
+        <img
+          src={imageSrc}
+          alt={area.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setHasError(true)}
+          className="relative z-10 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        />
+      )}
+
+      {/* Measured contrast scrim */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-20 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent pointer-events-none"
+      />
+
+      {/* Category number & service count */}
+      <div className="absolute bottom-3.5 left-5 right-5 z-30 flex items-end justify-between text-white pointer-events-none">
+        <span className="font-mono text-sm font-semibold tabular-nums tracking-wider">
+          {area.number}
+        </span>
+        <span className="text-[11px] font-medium text-white/85 tabular-nums">
+          {countLabel}
+        </span>
+      </div>
+    </div>
+  );
 };
 
 export const SolutionsSection: React.FC = () => {
@@ -203,13 +302,13 @@ export const SolutionsSection: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.14] text-balance">
               {t.servicesSection.title}{' '}
               <span className="text-primary">
-                {t.servicesSection.titleHighlight || 'Um modelo para conectar capacidades.'}
+                {t.servicesSection.titleHighlight || 'diferentes capacidades.'}
               </span>
             </h2>
 
             <p className="text-muted-foreground text-base sm:text-lg mt-4 leading-relaxed font-normal max-w-xl">
               {t.servicesSection.lead ||
-                'Explore nossas seis frentes estratégicas para acessar os grupos de serviços e o modelo completo de entrega da Greenverse.'}
+                'Integramos competências, empresas especializadas e recursos para estruturar soluções completas em diferentes segmentos.'}
             </p>
           </div>
 
@@ -345,13 +444,22 @@ export const SolutionsSection: React.FC = () => {
           </div>
         )}
 
-        {/* LEVEL 1 GRID: The 6 Strategic Areas — Visual, Objective & Minimalist */}
+        {/* LEVEL 1 GRID: The 6 Strategic Areas with Photography, Number, Name, 2-Line Description, 3 Featured Services & Discreet Link */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {STRATEGIC_AREAS.map((area, idx) => {
-            const AreaIcon = area.icon;
             const areaMatches = searchMatchesByArea[area.id] || [];
             const hasMatches = areaMatches.length > 0;
             const isDimmed = isSearchActive && !hasMatches;
+
+            const defaultFeaturedIds = FEATURED_SERVICE_IDS[area.id] || area.serviceIds.slice(0, 3);
+            const featuredServices =
+              isSearchActive && hasMatches
+                ? areaMatches.slice(0, 3)
+                : getServicesByIds(defaultFeaturedIds);
+
+            const countLabel = isSearchActive
+              ? `${areaMatches.length} de ${area.serviceIds.length} serviços`
+              : `${area.serviceIds.length} serviços`;
 
             return (
               <motion.div
@@ -375,7 +483,7 @@ export const SolutionsSection: React.FC = () => {
                       navigate(`/categoria/${area.id}`);
                     }
                   }}
-                  className={`h-full flex flex-col justify-between p-7 rounded-2xl border bg-card transition-all duration-200 ease-out cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`h-full flex flex-col p-0 gap-0 ring-0 rounded-2xl border bg-card overflow-hidden transition-all duration-200 ease-out cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isDimmed
                       ? 'opacity-40 border-border/50'
                       : isSearchActive && hasMatches
@@ -383,67 +491,60 @@ export const SolutionsSection: React.FC = () => {
                       : `border-border/80 ${area.colorClasses.cardBorderHover} hover:-translate-y-0.5 hover:shadow-lg`
                   }`}
                 >
-                  <div>
-                    {/* Quiet Unboxed Top Line: Index + Service Count + Icon */}
-                    <div className="flex items-start justify-between gap-4 mb-5">
-                      <div className="text-xs font-medium text-muted-foreground tabular-nums">
-                        <span className={`font-semibold ${area.colorClasses.iconText}`}>
-                          Área {area.number}
-                        </span>
-                        <span className="mx-2" aria-hidden="true">·</span>
-                        <span>
-                          {isSearchActive
-                            ? `${areaMatches.length} de ${area.serviceIds.length} serviços`
-                            : `${area.serviceIds.length} serviços`}
-                        </span>
-                      </div>
+                  {/* 1. Category Number + Representative Photograph */}
+                  <AreaPhoto
+                    area={area}
+                    imageSrc={AREA_IMAGES[area.id]}
+                    countLabel={countLabel}
+                  />
 
-                      <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-200 ${area.colorClasses.iconBg}`}
-                      >
-                        <AreaIcon className="h-5 w-5" />
+                  {/* Card Body */}
+                  <div className="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      {/* 2. Area Name */}
+                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors leading-snug mb-2 text-balance">
+                        <HighlightText text={area.title} query={searchQuery} />
+                      </h3>
+
+                      {/* 3. Concise 1-2 Line Description */}
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-5 font-normal">
+                        <HighlightText text={area.description} query={searchQuery} />
+                      </p>
+
+                      {/* 4. Three Featured Services */}
+                      <div className="pt-4 border-t border-border/60 mb-5">
+                        <div className="text-[11px] font-medium text-muted-foreground mb-2">
+                          Serviços em destaque
+                        </div>
+                        <ul className="space-y-1.5">
+                          {featuredServices.map((svc) => (
+                            <li key={svc.id}>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  navigate(`/servicos/${svc.id}`);
+                                }}
+                                className="w-full text-left text-xs font-medium text-foreground/85 hover:text-primary transition-colors flex items-center justify-between gap-2 py-0.5 group/item"
+                              >
+                                <span className="truncate">
+                                  <HighlightText text={svc.title} query={searchQuery} />
+                                </span>
+                                <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/60 opacity-0 group-hover/item:opacity-100 group-hover/item:text-primary transition-opacity shrink-0" />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
 
-                    {/* Area Title */}
-                    <h3 className="text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors leading-snug mb-2.5">
-                      <HighlightText text={area.title} query={searchQuery} />
-                    </h3>
-
-                    {/* Concise Focus Statement */}
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-normal">
-                      <HighlightText text={area.description} query={searchQuery} />
-                    </p>
-
-                    {/* Coherent Groups Overview (Clean Editorial List — No Pill Clutter) */}
-                    <div className="pt-4 border-t border-border/60 space-y-2 mb-6">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
-                        Grupos de atuação
-                      </div>
-                      <ul className="space-y-1.5">
-                        {area.coherentGroups.map((group) => (
-                          <li
-                            key={group.id}
-                            className="flex items-center justify-between gap-2 text-xs text-foreground/85"
-                          >
-                            <span className="truncate font-medium">
-                              <HighlightText text={group.title} query={searchQuery} />
-                            </span>
-                            <span className="text-[11px] font-mono tabular-nums text-muted-foreground shrink-0">
-                              {group.serviceIds.length}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
+                    {/* 5. Discreet "Explorar soluções" Link */}
+                    <div className="pt-3.5 border-t border-border/60 flex items-center justify-between gap-3">
+                      <span className="text-xs font-medium text-muted-foreground group-hover:text-primary transition-colors whitespace-nowrap">
+                        Explorar soluções
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-150 shrink-0" />
                     </div>
-                  </div>
-
-                  {/* Clean Navigation Footer Action (Level 1 -> Level 2) */}
-                  <div className="pt-4 border-t border-border/60 flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                      Explorar categoria
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-150" />
                   </div>
                 </Card>
               </motion.div>
