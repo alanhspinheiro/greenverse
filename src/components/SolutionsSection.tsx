@@ -46,8 +46,8 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     title: 'Engenharia & Infraestrutura',
     shortTitle: 'Engenharia & Infraestrutura',
     badgeLabel: 'Engenharia',
-    description: 'Foco em obras, mecânica industrial (NR-13, caldeiras e vasos de pressão), infraestrutura pesada, retrofit e instalações elétricas e hidráulicas.',
-    tagline: 'Execução técnica de alta precisão com foco em obras civis e industriais, mecânica NR-13 e infraestrutura pesada.',
+    description: 'Foco em engenharia industrial, construção, infraestrutura pesada, instalações e empreendimentos públicos e privados.',
+    tagline: 'Foco em engenharia industrial, construção, infraestrutura pesada, instalações elétricas/hidráulicas, dragagem costeira e empreendimentos via concessões e PPPs.',
     icon: HardHat,
     accentColor: 'amber',
     colorClasses: {
@@ -70,20 +70,21 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'gestao-obras',
       'terraplanagem',
       'retrofit',
-      'instalacoes-eletricas',
-      'instalacoes-hidraulicas',
+      'instalacoes-eletricas-hidraulicas',
       'barragens-infraestrutura-hidrica',
+      'dragagem-engenharia-costeira',
+      'concessoes-ppps',
     ],
-    keyHighlights: ['Mecânica & NR-13', 'Infraestrutura Pesada', 'Obras Civis & Retrofit', 'Elétrica, Hidráulica & Barragens'],
+    keyHighlights: ['Engenharia & NR-13', 'Obras, Retrofit & Instalações', 'Dragagem & Obras Costeiras', 'Concessões & PPPs'],
   },
   {
     id: 'ambiental-esg',
     number: '02',
-    title: 'Ambiental & ESG',
-    shortTitle: 'Ambiental & ESG',
-    badgeLabel: 'Ambiental & ESG',
-    description: 'Foco em conformidade regulatória, laudos ambientais, licenciamento, auditoria, gestão de resíduos (PGRS), ETEs e transição energética.',
-    tagline: 'Conformidade regulatória ambiental, laudos técnicos, saneamento de efluentes e transição sustentável corporativa.',
+    title: 'Ambiental, ESG & Energia',
+    shortTitle: 'Ambiental, ESG & Energia',
+    badgeLabel: 'Ambiental, ESG & Energia',
+    description: 'Foco em conformidade ambiental, sustentabilidade, gestão de recursos naturais e soluções energéticas.',
+    tagline: 'Foco em conformidade ambiental, economia circular, saneamento ETA/ETE, energias renováveis, mercado livre (ACL) e descarbonização corporativa.',
     icon: Leaf,
     accentColor: 'emerald',
     colorClasses: {
@@ -104,17 +105,19 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'ete-tratamento-esgoto',
       'mercado-livre-energia',
       'servicos-ambientais-nr13-instalacoes',
+      'energias-renovaveis-eficiencia',
+      'descarbonizacao-gestao-emissoes',
     ],
-    keyHighlights: ['Soluções ESG & Auditoria', 'PGRS & Logística Reversa', 'ETEs & Saneamento', 'Mercado Livre de Energia (ACL)'],
+    keyHighlights: ['ESG & Economia Circular', 'Saneamento ETA/ETE', 'Renováveis & ACL', 'Descarbonização & Carbono'],
   },
   {
     id: 'facilities-seguranca-operacoes',
     number: '03',
     title: 'Facilities, Segurança & Operações',
     shortTitle: 'Facilities, Segurança & Operações',
-    badgeLabel: 'Facilities & Seg.',
-    description: 'Categoria unificada que integra manutenção predial, conservação, PMOC, paisagismo, controle de pragas (CIP), suporte operacional e proteção patrimonial.',
-    tagline: 'Gestão operacional contínua, alta disponibilidade de instalações e proteção patrimonial integrada sob SLA único.',
+    badgeLabel: 'Facilities & Operações',
+    description: 'Foco em gestão integrada de instalações, manutenção predial e industrial, conservação, terceirização e proteção patrimonial.',
+    tagline: 'Foco em gestão integrada de instalações, manutenção eletromecânica e de ativos (RCM/TPM), conservação, PMOC, terceirização e vigilância patrimonial.',
     icon: Building2,
     accentColor: 'blue',
     colorClasses: {
@@ -130,15 +133,17 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       pillActive: 'bg-blue-600 text-white border-blue-600 shadow-xs',
     },
     serviceIds: [
-      'seguranca',
       'facilities',
+      'seguranca',
       'servicos-gerais',
+      'manutencao-predial-industrial',
       'pmoc-climatizacao',
       'pintura-predial',
       'paisagismo',
       'pragas',
+      'gestao-ativos-manutencao',
     ],
-    keyHighlights: ['Segurança & Vigilância 24/7', 'Facilities & Serviços Gerais', 'PMOC & Pintura Predial', 'Paisagismo & Pragas (CIP)'],
+    keyHighlights: ['Facilities & Segurança 24/7', 'Manutenção Predial & Industrial', 'PMOC, Pintura, PRAD & CIP', 'Gestão de Ativos (RCM/TPM)'],
   },
   {
     id: 'logistica-transporte',
@@ -146,8 +151,8 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     title: 'Logística & Transporte',
     shortTitle: 'Logística & Transporte',
     badgeLabel: 'Logística',
-    description: 'Foco em corredores logísticos, transporte de cargas especiais e frota dedicada, gestão aduaneira de portos secos e operações aeroportuárias.',
-    tagline: 'Rastreabilidade contínua de cargas, frotas dedicadas e operações aduaneiras e aeroportuárias especializadas.',
+    description: 'Foco em logística integrada, infraestrutura de transportes, gestão de terminais e operações multimodais.',
+    tagline: 'Foco em transporte multimodal, portos secos, terminais aeroportuários/portuários, malhas rodoviárias/ferroviárias e centros de distribuição.',
     icon: Truck,
     accentColor: 'cyan',
     colorClasses: {
@@ -166,8 +171,10 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'logistica',
       'porto-seco',
       'gestao-aeroportuaria',
+      'infraestrutura-rodoviaria-ferroviaria-hidroviaria',
+      'armazenagem-distribuicao-cargas',
     ],
-    keyHighlights: ['Cargas Especiais & Frota Dedicada', 'Gestão de Porto Seco (EADI)', 'Operações Aeroportuárias ANAC', 'Corredores Logísticos'],
+    keyHighlights: ['Transporte Multimodal', 'Portos Secos, Portos & Aeroportos', 'Malha Rodo/Ferro/Hidroviária', 'CDs & Logística Reversa'],
   },
   {
     id: 'tecnologia-inteligencia',
@@ -175,8 +182,8 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     title: 'Tecnologia & Inteligência',
     shortTitle: 'Tecnologia & Inteligência',
     badgeLabel: 'Tecnologia',
-    description: 'Foco em inovação, software, inteligência artificial, cloud computing, cibersegurança e monitoramento aéreo de precisão com drones (UAVs).',
-    tagline: 'Transformação digital com IA e cloud segura, aliada à inteligência geoespacial e monitoramento aéreo de alta precisão.',
+    description: 'Foco em transformação digital, automação, inteligência de dados, sistemas e tecnologias de monitoramento.',
+    tagline: 'Foco em software, IA e cibersegurança, automação IoT/telemetria e digital twins, Business Intelligence preditivo e geotecnologia com drones.',
     icon: Cpu,
     accentColor: 'purple',
     colorClasses: {
@@ -193,9 +200,11 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     },
     serviceIds: [
       'tecnologia-da-informacao',
+      'automacao-industrial-empresarial',
+      'inteligencia-dados-bi',
       'projetos',
     ],
-    keyHighlights: ['Software, IA & Cloud', 'Cibersegurança & LGPD', 'Aerofotogrametria com Drones', 'Monitoramento Aéreo & GIS'],
+    keyHighlights: ['Software, IA & Cibersegurança', 'IoT, Telemetria & Digital Twins', 'BI & Análise Preditiva', 'Geotecnologia & UAVs'],
   },
   {
     id: 'gestao-corporativa-governanca-compliance',
@@ -203,8 +212,8 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     title: 'Gestão Corporativa, Governança & Compliance',
     shortTitle: 'Gestão Corporativa, Governança & Compliance',
     badgeLabel: 'Gestão & Compliance',
-    description: 'Foco em diretoria executiva, administração corporativa, blindagem jurídica, programas de compliance e gestão estratégica de ativos imobiliários.',
-    tagline: 'Governança societária, blindagem jurídica e integridade institucional combinadas à gestão estratégica de ativos.',
+    description: 'Foco em estratégia empresarial, integração de operações, gestão de fornecedores, estruturação de negócios e conformidade corporativa.',
+    tagline: 'Foco em consultoria C-Level, MSP/BPO, procurement, gestão de contratos e PMO, compliance e riscos, Comex, ativos imobiliários e consórcios.',
     icon: Briefcase,
     accentColor: 'indigo',
     colorClasses: {
@@ -221,10 +230,18 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     },
     serviceIds: [
       'administracao',
+      'gestao-integrada-msp-bpo',
+      'procurement-supply-chain',
+      'gestao-fornecedores-contratos',
+      'gestao-projetos-pmo',
+      'gestao-capacidade-desempenho',
       'compliance',
+      'intermediacao-negocios-comex',
       'gestao-imobiliaria',
+      'capacitacao-desenvolvimento-empresarial',
+      'parcerias-consorcios-joint-ventures',
     ],
-    keyHighlights: ['Diretoria & Administração', 'Blindagem Jurídica & Compliance', 'Governança Corporativa', 'Gestão Imobiliária de Ativos'],
+    keyHighlights: ['Consultoria, MSP/BPO & PMO', 'Procurement & Fornecedores', 'Compliance, Comex & Ativos', 'Consórcios & Joint Ventures'],
   },
 ];
 
@@ -233,14 +250,14 @@ export const getAreaForService = (serviceId: string): StrategicArea => {
   return STRATEGIC_AREAS.find((area) => area.serviceIds.includes(serviceId)) || STRATEGIC_AREAS[0];
 };
 
-// Structured Compliance & SLA metadata for all 30 corporate services
+// Structured Compliance & SLA metadata for all 47 corporate services
 export interface ServiceComplianceMeta {
   sla: string;
   complianceTags: string[];
 }
 
 export const SERVICE_COMPLIANCE_META: Record<string, ServiceComplianceMeta> = {
-  // 01 - Engenharia & Infraestrutura
+  // 01 - Engenharia & Infraestrutura (11 serviços)
   'engenharia-industrial': {
     sla: 'SLA Crítico 24h',
     complianceTags: ['NR-13 & ASME', 'ART CREA', 'Laudo END'],
@@ -269,31 +286,35 @@ export const SERVICE_COMPLIANCE_META: Record<string, ServiceComplianceMeta> = {
     sla: 'Obra Assistida',
     complianceTags: ['NBR 16280', 'Eficiência PROCEL', 'AVCB / CLCB'],
   },
-  'instalacoes-eletricas': {
-    sla: 'Plantão Técnico',
-    complianceTags: ['NR-10 & NBR 5410', 'SPDA NBR 5419', 'Laudo RTI'],
-  },
-  'instalacoes-hidraulicas': {
-    sla: 'SLA Emergencial',
-    complianceTags: ['NBR 5626 / 13714', 'AVCB Bombeiros', 'Estanqueidade'],
+  'instalacoes-eletricas-hidraulicas': {
+    sla: 'Plantão Técnico 24h',
+    complianceTags: ['NR-10 & NBR 5410', 'NBR 5626 / 13714', 'AVCB & SPDA'],
   },
   'barragens-infraestrutura-hidrica': {
     sla: 'Monitoramento 24/7',
     complianceTags: ['PNSB Lei 12.334', 'PAEBM / ANA', 'Inspeção Segurança'],
   },
+  'dragagem-engenharia-costeira': {
+    sla: 'Batimetria Contínua',
+    complianceTags: ['IBAMA / ANTAQ', 'Marinha do Brasil', 'Obras Marítimas'],
+  },
+  'concessoes-ppps': {
+    sla: 'Verificação Contínua',
+    complianceTags: ['Lei 11.079 / 14.133', 'EVTEA & PMI', 'Verificador Indep.'],
+  },
 
-  // 02 - Ambiental & ESG
+  // 02 - Ambiental, ESG & Energia (7 serviços)
   'licenciamento': {
     sla: 'SLA Regulatório',
     complianceTags: ['GRI / IFRS S1-S2', 'LP / LI / LO', 'ISO 14001'],
   },
   'residuos': {
     sla: 'Coleta Programada',
-    complianceTags: ['PNRS Lei 12.305', 'MTR & CDF', 'Logística Reversa'],
+    complianceTags: ['PNRS Lei 12.305', 'Economia Circular', 'MTR & Log. Reversa'],
   },
   'ete-tratamento-esgoto': {
     sla: 'Operação 24/7',
-    complianceTags: ['CONAMA 430', 'Outorga Hídrica', 'Reúso Certificado'],
+    complianceTags: ['CONAMA 430', 'ETA / ETE & Outorga', 'Reúso Certificado'],
   },
   'mercado-livre-energia': {
     sla: 'Gestão Mensal',
@@ -303,19 +324,31 @@ export const SERVICE_COMPLIANCE_META: Record<string, ServiceComplianceMeta> = {
     sla: 'Emissão Ágil',
     complianceTags: ['CONAMA / ABNT', 'Laudo ART/CRQ', 'Auditoria Ambiental'],
   },
-
-  // 03 - Facilities, Segurança & Operações
-  'seguranca': {
-    sla: 'Operação 24/7',
-    complianceTags: ['Polícia Federal', 'CFTV & Biometria', 'Pronta Resposta'],
+  'energias-renovaveis-eficiencia': {
+    sla: 'Performance IPMVP',
+    complianceTags: ['ISO 50001', 'Solar / Eólica / H₂V', 'Biogás & BESS'],
   },
+  'descarbonizacao-gestao-emissoes': {
+    sla: 'Ciclo Auditado',
+    complianceTags: ['GHG Protocol / SBTi', 'ISO 14064 / Net Zero', 'Créditos Carbono'],
+  },
+
+  // 03 - Facilities, Segurança & Operações (9 serviços)
   'facilities': {
     sla: 'Atendimento < 4h',
     complianceTags: ['ISO 41001', 'SLA Multi-Site', 'KPIs Tempo Real'],
   },
+  'seguranca': {
+    sla: 'Operação 24/7',
+    complianceTags: ['Polícia Federal', 'CFTV & Biometria', 'Pronta Resposta'],
+  },
   'servicos-gerais': {
     sla: 'Cobertura Contínua',
     complianceTags: ['NR-06 & NR-32', 'Checklist Diário', 'Conformidade CLT'],
+  },
+  'manutencao-predial-industrial': {
+    sla: 'Pronto Atendimento 24/7',
+    complianceTags: ['NBR 5674 / NR-10', 'NR-12 Eletromecânica', 'Preditiva & CMMS'],
   },
   'pmoc-climatizacao': {
     sla: 'Preventiva Mensal',
@@ -333,11 +366,15 @@ export const SERVICE_COMPLIANCE_META: Record<string, ServiceComplianceMeta> = {
     sla: 'Resposta < 24h',
     complianceTags: ['RDC ANVISA 622', 'CIP Certificado', 'Laudo Sanitário'],
   },
+  'gestao-ativos-manutencao': {
+    sla: 'Confiabilidade RCM',
+    complianceTags: ['ISO 55001 / TPM', 'RBI & Ensaios END', 'Ciclo de Vida TCO'],
+  },
 
-  // 04 - Logística & Transporte
+  // 04 - Logística & Transporte (5 serviços)
   'logistica': {
     sla: 'OTIF ≥ 98%',
-    complianceTags: ['ANTT / SASSMAQ', 'Rastreio Satelital', 'Seguro Carga'],
+    complianceTags: ['ANTT / SASSMAQ', 'Multimodal', 'Rastreio Satelital'],
   },
   'porto-seco': {
     sla: 'Operação Contínua',
@@ -345,31 +382,79 @@ export const SERVICE_COMPLIANCE_META: Record<string, ServiceComplianceMeta> = {
   },
   'gestao-aeroportuaria': {
     sla: 'SLA Turnaround',
-    complianceTags: ['RBAC / ANAC', 'ISAGO / IATA', 'Segurança AVSEC'],
+    complianceTags: ['ANAC & ANTAQ', 'AVSEC / ISPS Code', 'ISAGO / SGSO'],
+  },
+  'infraestrutura-rodoviaria-ferroviaria-hidroviaria': {
+    sla: 'Conserva Contínua',
+    complianceTags: ['Normas DNIT / ANTT', 'ANTAQ Hidroviária', 'Obras de Arte (OAE)'],
+  },
+  'armazenagem-distribuicao-cargas': {
+    sla: 'Acuracidade ≥ 99,5%',
+    complianceTags: ['WMS / YMS', 'ANVISA Cadeia Fria', 'Logística Reversa'],
   },
 
-  // 05 - Tecnologia & Inteligência
+  // 05 - Tecnologia & Inteligência (4 serviços)
   'tecnologia-da-informacao': {
     sla: 'Uptime 99,9%',
     complianceTags: ['LGPD & ISO 27001', 'SOC / NOC 24/7', 'Cloud & IA'],
   },
+  'automacao-industrial-empresarial': {
+    sla: 'Telemetria 24/7',
+    complianceTags: ['SCADA / CLP & IoT', 'Digital Twins', 'RPA & BMS'],
+  },
+  'inteligencia-dados-bi': {
+    sla: 'Refresh Real-Time',
+    complianceTags: ['BI & Data Lake', 'Análise Preditiva', 'Conformidade LGPD'],
+  },
   'projetos': {
     sla: 'Entrega 48h–72h',
-    complianceTags: ['ANAC RBAC-E 94', 'DECEA / SARPAS', 'RTK Precisão cm'],
+    complianceTags: ['ANAC RBAC-E 94', 'DECEA / SARPAS', 'GIS & RTK cm'],
   },
 
-  // 06 - Gestão Corporativa, Governança & Compliance
+  // 06 - Gestão Corporativa, Governança & Compliance (11 serviços)
   'administracao': {
     sla: 'SLA Executivo',
     complianceTags: ['Governança C-Level', 'Auditoria COSO', 'KPIs & OKRs'],
   },
+  'gestao-integrada-msp-bpo': {
+    sla: 'COI Central 24/7',
+    complianceTags: ['MSP Multi-Site', 'SLA & IMR Auditado', 'BPO Corporativo'],
+  },
+  'procurement-supply-chain': {
+    sla: 'Saving Auditado',
+    complianceTags: ['Strategic Sourcing', 'RFI / RFP / RFQ', 'Supply Chain ESG'],
+  },
+  'gestao-fornecedores-contratos': {
+    sla: 'Compliance Mensal',
+    complianceTags: ['Homologação KYS', 'Auditoria Trabalhista', 'CLM & IDF'],
+  },
+  'gestao-projetos-pmo': {
+    sla: 'Gate Review Semanal',
+    complianceTags: ['PMBOK / PRINCE2', 'EVM & Curva S', 'Portfólio CAPEX'],
+  },
+  'gestao-capacidade-desempenho': {
+    sla: 'Monitoramento Contínuo',
+    complianceTags: ['Lean Six Sigma', 'KPIs / SLAs / OLAs', 'Turnaround ROI'],
+  },
   'compliance': {
     sla: 'Canal 24/7',
-    complianceTags: ['Lei 12.846', 'ISO 37001 / 37301', 'Due Diligence'],
+    complianceTags: ['Lei 12.846', 'ISO 37001 / 37301', 'Due Diligence ERM'],
+  },
+  'intermediacao-negocios-comex': {
+    sla: 'Mesa Cross-Border',
+    complianceTags: ['Radar / Siscomex', 'Drawback & NCM', 'Corredor Mercosul'],
   },
   'gestao-imobiliaria': {
     sla: 'Gestão de Portfólio',
-    complianceTags: ['Due Diligence', 'AVCB & Habite-se', 'Vistoria Técnica'],
+    complianceTags: ['Due Diligence', 'AVCB & Habite-se', 'Asset Management'],
+  },
+  'capacitacao-desenvolvimento-empresarial': {
+    sla: 'Certificação Rastreável',
+    complianceTags: ['NRs 10/12/13/18/35', 'Trilhas ESG & LGPD', 'Academia LMS'],
+  },
+  'parcerias-consorcios-joint-ventures': {
+    sla: 'Governança Dedicada',
+    complianceTags: ['Consórcios & SPEs', 'Acordo Acionistas', 'Due Diligence'],
   },
 };
 
@@ -641,9 +726,16 @@ export const SolutionsSection: React.FC = () => {
     return STRATEGIC_AREAS.filter((area) => (areaMatchCounts[area.id] || 0) > 0).length;
   }, [areaMatchCounts]);
 
-  // Filtered services based on active tab / search query
+  // Filtered services based on active tab / search query, ordered by category & item order
   const filteredServices = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
+    const areaOrderMap = new Map<string, number>();
+    let seq = 0;
+    STRATEGIC_AREAS.forEach((a) => {
+      a.serviceIds.forEach((sid) => {
+        areaOrderMap.set(sid, seq++);
+      });
+    });
 
     return SERVICES.filter((service) => {
       const area = getAreaForService(service.id);
@@ -672,7 +764,7 @@ export const SolutionsSection: React.FC = () => {
       );
 
       return areaMatch || matchTitle || matchDesc || matchTags || matchDetails;
-    });
+    }).sort((a, b) => (areaOrderMap.get(a.id) ?? 999) - (areaOrderMap.get(b.id) ?? 999));
   }, [effectiveAreaId, searchQuery]);
 
   // Handle typing in search bar
@@ -827,7 +919,7 @@ export const SolutionsSection: React.FC = () => {
           {/* Row 2: Quick Norm & SLA Shortcuts */}
           <div className="flex flex-wrap items-center gap-1.5 pb-4 mb-4 border-b border-border/60 text-xs text-muted-foreground">
             <span className="font-medium text-foreground/75 mr-1">Normas & SLA:</span>
-            {['NR-13', 'ISO 14001', 'PGRS', 'PMOC', 'ANVISA', '24/7', 'LGPD', 'ANAC', 'Compliance'].map((chip) => {
+            {['NR-13', 'ISO 14001', 'PGRS', 'PMOC', 'ANVISA', '24/7', 'LGPD', 'ANAC', 'PPPs', 'IoT', 'ESG', 'Compliance'].map((chip) => {
               const isSelected = searchQuery.toLowerCase() === chip.toLowerCase();
               return (
                 <button

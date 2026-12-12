@@ -1,4 +1,4 @@
-import { ShieldCheck, Leaf, Recycle, Droplets, FileText, BarChart3, Factory, Tractor, Building2, Sparkles, Bug, Sprout, Truck, Shield, HardHat, Briefcase, Camera, Zap, Paintbrush, Wind, RefreshCcw, Mountain, Plane, Warehouse, Home, Users, Wrench, Construction, Server, Cpu, Database, Network } from 'lucide-react';
+import { ShieldCheck, Leaf, Recycle, Droplets, FileText, BarChart3, Factory, Tractor, Building2, Sparkles, Bug, Sprout, Truck, Shield, HardHat, Briefcase, Camera, Zap, Paintbrush, Wind, RefreshCcw, Mountain, Plane, Warehouse, Home, Users, Wrench, Construction, Server, Cpu, Database, Network, Anchor, Landmark, Sun, Flame, Settings2, Train, Package, Bot, LineChart, ClipboardCheck, ShoppingBag, Handshake, FolderKanban, Activity, Globe, GraduationCap, Layers } from 'lucide-react';
 
 export const SERVICES = [
   {
@@ -92,8 +92,8 @@ export const SERVICES = [
   },
   {
     id: 'residuos',
-    title: 'Gestão de Resíduos',
-    description: 'Planos de Gerenciamento de Resíduos Sólidos (PGRS) e soluções para logística reversa.',
+    title: 'Gestão de Resíduos e Economia Circular',
+    description: 'Planos de Gerenciamento de Resíduos Sólidos (PGRS), logística reversa e implantação de modelos de economia circular corporativa.',
     icon: Recycle,
     details: [
       {
@@ -182,8 +182,8 @@ export const SERVICES = [
   },
   {
     id: 'administracao',
-    title: 'Administração Corporativa',
-    description: 'Gestão estratégica e suporte administrativo completo para otimizar processos e governança corporativa.',
+    title: 'Administração e Consultoria Empresarial',
+    description: 'Gestão estratégica, consultoria C-Level e suporte administrativo completo para otimizar processos e governança corporativa.',
     icon: Briefcase,
     details: [
       {
@@ -297,8 +297,8 @@ export const SERVICES = [
   },
   {
     id: 'projetos',
-    title: 'Aerofotogrametria com drones (UAVs)',
-    description: 'Levantamentos aéreos de alta precisão, mapeamento 2D/3D e monitoramento técnico com drones.',
+    title: 'Geotecnologia, Aerofotogrametria e Drones (UAVs)',
+    description: 'Levantamentos aéreos de alta precisão, georreferenciamento, sensoriamento remoto, GIS e monitoramento técnico com drones.',
     icon: Camera,
     details: [
       {
@@ -637,8 +637,8 @@ export const SERVICES = [
   },
   {
     id: 'compliance',
-    title: 'Compliance e Governança',
-    description: 'Estruturação de programas de integridade e governança para garantir segurança institucional.',
+    title: 'Compliance, Governança e Gestão de Riscos',
+    description: 'Estruturação de programas de integridade, gestão de riscos corporativos (ERM) e governança para garantir segurança institucional.',
     icon: Shield,
     details: [
       {
@@ -817,8 +817,8 @@ export const SERVICES = [
   },
   {
     id: 'pragas',
-    title: 'Controle de Pragas',
-    description: 'Monitoramento e controle integrado de pragas com foco em segurança e saúde ambiental.',
+    title: 'Controle Integrado de Pragas (CIP)',
+    description: 'Monitoramento e controle integrado de pragas (CIP/MIP) com foco em segurança sanitária, rastreabilidade e saúde ambiental.',
     icon: Bug,
     details: [
       {
@@ -922,8 +922,8 @@ export const SERVICES = [
   },
   {
     id: 'gestao-obras',
-    title: 'Gestão Integral de Obras',
-    description: 'Gerenciamento completo de obras e infraestrutura, garantindo eficiência, controle técnico e conformidade em todas as etapas.',
+    title: 'Gestão Integral de Obras e Projetos',
+    description: 'Gerenciamento completo de obras, portfólios e infraestrutura, garantindo eficiência, controle físico-financeiro e conformidade.',
     icon: HardHat,
     details: [
       {
@@ -992,8 +992,8 @@ export const SERVICES = [
   },
   {
     id: 'logistica',
-    title: 'Logística e Transporte',
-    description: 'Soluções logísticas integradas e transporte seguro com foco em eficiência operacional.',
+    title: 'Logística e Transporte Multimodal',
+    description: 'Soluções logísticas integradas multimodais (rodoviário, ferroviário, aéreo e aquaviário) com foco em eficiência operacional e OTIF.',
     icon: Truck,
     details: [
       {
@@ -1078,8 +1078,8 @@ export const SERVICES = [
   },
   {
     id: 'seguranca',
-    title: 'Segurança e Vigilância',
-    description: 'Proteção patrimonial e vigilância especializada para garantir a integridade do seu negócio.',
+    title: 'Segurança e Vigilância Patrimonial',
+    description: 'Proteção patrimonial, segurança eletrônica integrada e vigilância especializada 24/7 para garantir a integridade do seu negócio.',
     icon: Shield,
     details: [
       {
@@ -1252,8 +1252,8 @@ export const SERVICES = [
   },
   {
     id: 'pintura-predial',
-    title: 'Pintura Predial',
-    description: 'Serviços especializados de pintura e restauração de fachadas para condomínios e edifícios comerciais.',
+    title: 'Pintura Predial e Conservação',
+    description: 'Serviços especializados de pintura industrial e predial, impermeabilização e restauração de fachadas para edificações e plantas.',
     icon: Paintbrush,
     details: [
       {
@@ -1334,8 +1334,8 @@ export const SERVICES = [
   },
   {
     id: 'pmoc-climatizacao',
-    title: 'PMOC e sistemas de climatização',
-    description: 'Plano de Manutenção Operação e Controle conforme legislação sanitária e gestão completa de sistemas de climatização.',
+    title: 'PMOC e Sistemas de Climatização',
+    description: 'Plano de Manutenção, Operação e Controle conforme legislação sanitária (Lei 13.589) e gestão completa de sistemas HVAC.',
     icon: Wind,
     details: [
       {
@@ -1420,8 +1420,8 @@ export const SERVICES = [
   },
   {
     id: 'retrofit',
-    title: 'RETROFIT (Modernização de edificações)',
-    description: 'Restauração e modernização completa de edifícios para elevar o padrão tecnológico, estético e funcional.',
+    title: 'Retrofit e Modernização de Edificações',
+    description: 'Restauração e modernização completa de edifícios e plantas para elevar o padrão tecnológico, estético, normativo e energético.',
     icon: RefreshCcw,
     details: [
       {
@@ -1540,8 +1540,8 @@ export const SERVICES = [
   },
   {
     id: 'gestao-aeroportuaria',
-    title: 'Gestão Aeroportuária',
-    description: 'Soluções especializadas em administração, infraestrutura e segurança para operações aeroportuárias.',
+    title: 'Gestão Aeroportuária e Portuária',
+    description: 'Soluções especializadas em administração, infraestrutura, segurança (AVSEC/ISPS) e eficiência para operações aeroportuárias e portuárias.',
     icon: Plane,
     details: [
       {
@@ -1619,108 +1619,45 @@ export const SERVICES = [
     ]
   },
   {
-    id: 'instalacoes-eletricas',
-    title: 'Instalações de Energia Elétrica',
-    description: 'Projetos, execução e manutenção de infraestrutura elétrica de baixa, média e alta tensão com máxima segurança.',
+    id: 'instalacoes-eletricas-hidraulicas',
+    title: 'Instalações Elétricas, Hidráulicas e Sanitárias',
+    description: 'Projetos, execução e manutenção integrada de infraestrutura elétrica (BT/MT/AT), SPDA e redes hidráulicas, sanitárias e pluviais.',
     icon: Zap,
     details: [
       {
-        category: '1. INSTALAÇÕES ELÉTRICAS DE PEQUENO PORTE',
+        category: '1. INSTALAÇÕES ELÉTRICAS PREDIAIS E COMERCIAIS',
         items: [
-          '1.1 Residencial e Comercial Leve:', 'Instalações elétricas residenciais completas', 'Quadros de distribuição (QDC) e circuitos internos', 'Instalação de tomadas, interruptores e iluminação', 'Substituição e modernização de redes elétricas antigas', 'Instalação de chuveiros, ar-condicionado e cargas dedicadas', 'Correção de falhas elétricas e curtos-circuitos',
-          '1.2 Pequenas Adequações e Manutenções:', 'Manutenção preventiva e corretiva elétrica', 'Adequação de carga elétrica residencial/comercial', 'Instalação de disjuntores e dispositivos de proteção (DR, DPS)', 'Pequenas ampliações de rede elétrica'
+          '1.1 Residencial e Comercial Leve:', 'Instalações elétricas completas', 'Quadros de distribuição (QDC) e circuitos internos', 'Iluminação técnica e decorativa', 'Substituição e modernização de redes elétricas antigas', 'Instalação de cargas dedicadas e correção de falhas',
+          '1.2 Comercial, Corporativo e Condomínios:', 'Projetos e execução elétrica para lojas, escritórios e prédios', 'Montagem de quadros gerais de baixa tensão (QGBT)', 'Sistemas de energia para elevadores, bombas e áreas comuns', 'Iluminação de emergência e SPDA (para-raios NBR 5419)', 'Correção de fator de potência e automação predial (BMS)'
         ]
       },
       {
-        category: '2. INSTALAÇÕES ELÉTRICAS DE MÉDIO PORTE',
+        category: '2. INFRAESTRUTURA ELÉTRICA INDUSTRIAL E CRÍTICA',
         items: [
-          '2.1 Comercial e Corporativo:', 'Projetos e execução elétrica para lojas, escritórios e prédios comerciais', 'Distribuição de energia em ambientes corporativos', 'Montagem de quadros gerais de baixa tensão (QGBT)', 'Sistemas de iluminação técnica e decorativa', 'Infraestrutura para redes de dados e energia integrada',
-          '2.2 Condomínios e Edificações:', 'Instalações elétricas prediais completas', 'Sistemas de energia para áreas comuns (elevadores, bombas, portões)', 'Iluminação de emergência e sistemas de segurança elétrica', 'Cabeamento estruturado básico integrado',
-          '2.3 Sistemas de Eficiência e Automação Básica:', 'Automação predial simples (sensores, temporizadores)', 'Correção de fator de potência', 'Adequação para eficiência energética', 'Sistemas de proteção elétrica intermediários'
+          '2.1 Indústrias e Subestações:', 'Projetos elétricos industriais completos (NR-10)', 'Subestações elétricas de média e alta tensão', 'Montagem de painéis de controle e CCM (Centro de Controle de Motores)', 'Linhas de transmissão e distribuição de energia', 'Integração com concessionárias e redes inteligentes (smart grid)',
+          '2.2 Energia Crítica e Laudos:', 'Instalação de geradores industriais e redundância energética', 'UPS (nobreaks) de grande porte para hospitais e data centers', 'Diagramas unifilares, seletividade elétrica e laudos RTI (NR-10)', 'Testes de isolamento, termografia e manutenção preditiva'
         ]
       },
       {
-        category: '3. INSTALAÇÕES ELÉTRICAS DE GRANDE PORTE',
+        category: '3. SISTEMAS HIDROSSANITÁRIOS E DRENAGEM PLUVIAL',
         items: [
-          '3.1 Indústrias e Complexos Industriais:', 'Projetos elétricos industriais completos', 'Subestações elétricas de média e alta tensão', 'Distribuição de energia em plantas industriais', 'Instalação de painéis de controle e CCM (Centro de Controle de Motores)', 'Sistemas de alta demanda energética',
-          '3.2 Infraestrutura de Energia:', 'Linhas de transmissão e distribuição de energia', 'Redes de média e alta tensão', 'Expansão de sistemas elétricos regionais', 'Integração com concessionárias de energia', 'Obras energéticas para infraestrutura pesada',
-          '3.3 Sistemas de Energia Crítica:', 'Instalação de geradores industriais e redundância energética', 'UPS (nobreaks) de grande porte', 'Sistemas de energia para hospitais, data centers e aeroportos', 'Proteção contra falhas críticas de energia',
-          '3.4 Energia Renovável e Sistemas Avançados:', 'Instalação de usinas solares (fotovoltaicas)', 'Parques eólicos (infraestrutura elétrica de geração)', 'Sistemas híbridos de energia (solar + rede + gerador)', 'Integração com redes inteligentes (smart grid)'
+          '3.1 Abastecimento de Água e Esgoto:', 'Redes de distribuição de água fria e quente (NBR 5626)', 'Instalação de reservatórios, estações elevatórias e recalque', 'Redes coletoras de esgoto sanitário e interligações públicas', 'Sistemas de pressurização hidráulica predial e comercial', 'Testes de estanqueidade e detecção de perdas hídricas',
+          '3.2 Drenagem Pluvial e Reúso:', 'Redes de águas pluviais urbanas e industriais', 'Galerias, bueiros e sistemas de detenção de enchentes', 'Captação e reúso de águas cinzas e pluviais', 'Limpeza, desobstrução e auditoria de consumo hídrico'
         ]
       },
       {
-        category: '4. PROJETOS E ENGENHARIA ELÉTRICA',
+        category: '4. SISTEMAS HIDRÁULICOS INDUSTRIAIS E COMBATE A INCÊNDIO',
         items: [
-          'Projetos elétricos de baixa, média e alta tensão', 'Estudos de demanda e carga instalada', 'Diagramas unifilares e multifilares', 'Análise de proteção e seletividade elétrica', 'Estudos de eficiência energética', 'Compatibilização com projetos civis e industriais (BIM)'
-        ]
-      },
-      {
-        category: '5. MANUTENÇÃO E GESTÃO ELÉTRICA',
-        items: [
-          'Manutenção preventiva, corretiva e preditiva', 'Inspeções técnicas e laudos elétricos (NR-10)', 'Testes de isolamento e continuidade elétrica', 'Auditoria de instalações elétricas', 'Gestão de energia e redução de consumo', 'Adequação às normas técnicas (ABNT e concessionárias)'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'instalacoes-hidraulicas',
-    title: 'Instalações Hidráulicas e Sanitárias',
-    description: 'Projetos e execução de redes de água fria, quente, esgoto e águas pluviais com alta eficiência técnica.',
-    icon: Droplets,
-    details: [
-      {
-        category: '1. SISTEMAS HIDROSSANITÁRIOS (HIDRÁULICA SANITÁRIA)',
-        items: [
-          '1.1 Abastecimento de Água:', 'Redes de distribuição de água potável', 'Instalação de reservatórios superiores e inferiores', 'Sistemas de recalque (bombas hidráulicas)', 'Dimensionamento de consumo hídrico', 'Instalação de cavaletes e ligações prediais',
-          '1.2 Esgotamento Sanitário:', 'Redes coletoras de esgoto sanitário', 'Interligações prediais ao sistema público', 'Estações elevatórias de esgoto', 'Sistemas de tratamento primário e secundário', 'Adequação a normas ambientais e sanitárias',
-          '1.3 Drenagem Pluvial:', 'Redes de águas pluviais urbanas e industriais', 'Bueiros, galerias e bocas de lobo', 'Sistemas de retenção e detenção de águas pluviais', 'Controle de enchentes e escoamento superficial', 'Canais e canalizações de drenagem'
-        ]
-      },
-      {
-        category: '2. SISTEMAS HIDRÁULICOS (INFRAESTRUTURA HIDRÁULICA)',
-        items: [
-          '2.1 Redes Hidráulicas Prediais:', 'Instalação de tubulações de água fria e quente', 'Sistemas de pressurização hidráulica', 'Bombas de recalque e pressurizadores', 'Distribuição hidráulica interna em edificações', 'Manutenção de redes hidráulicas residenciais e comerciais',
-          '2.2 Sistemas Industriais Hidráulicos:', 'Redes hidráulicas industriais de alta pressão', 'Sistemas de refrigeração e circulação de fluidos', 'Linhas de transporte de água industrial', 'Sistemas hidráulicos para máquinas e equipamentos', 'Controle e automação de sistemas hidráulicos',
-          '2.3 Infraestrutura Hidráulica Pesada:', 'Adutoras de grande porte', 'Barragens e reservatórios de acumulação', 'Canais de irrigação e transposição de água', 'Sistemas de controle hídrico em larga escala'
-        ]
-      },
-      {
-        category: '3. HIDROELÉTRICA (SISTEMAS DE ENERGIA HÍDRICA)',
-        items: [
-          '3.1 Geração Hidrelétrica:', 'Projetos de pequenas centrais hidrelétricas (PCH)', 'Usinas hidrelétricas de médio e grande porte', 'Turbinas hidráulicas e sistemas de geração', 'Estudos hidrológicos e de vazão', 'Integração com redes de transmissão de energia',
-          '3.2 Infraestrutura de Geração:', 'Barragens e represamento de água para energia', 'Casas de força e estruturas de geração', 'Sistemas de controle de fluxo hídrico', 'Linhas de transmissão associadas', 'Automação e controle de geração energética'
-        ]
-      },
-      {
-        category: '4. HIDROLOGIA E ENGENHARIA DE RECURSOS HÍDRICOS',
-        items: [
-          'Estudos hidrológicos de bacias e rios', 'Modelagem de comportamento de águas superficiais', 'Estudos de cheias e inundações', 'Gestão integrada de recursos hídricos', 'Monitoramento de qualidade da água', 'Licenciamento ambiental hídrico'
-        ]
-      },
-      {
-        category: '5. SISTEMAS DE TRATAMENTO DE ÁGUA E ESGOTO',
-        items: [
-          'Estações de Tratamento de Água (ETA)', 'Estações de Tratamento de Esgoto (ETE)', 'Sistemas de filtragem e purificação', 'Tratamento físico-químico e biológico', 'Reuso de água industrial e urbana', 'Controle de efluentes e conformidade ambiental'
-        ]
-      },
-      {
-        category: '6. SISTEMAS HIDRÁULICOS ESPECIAIS',
-        items: [
-          'Combate a incêndio (hidrantes, sprinklers e pressurização)', 'Sistemas de irrigação agrícola e paisagística', 'Piscinas, fontes e sistemas ornamentais', 'Redes hidráulicas de alta precisão', 'Sistemas de água gelada para climatização (chiller)', 'Infraestrutura hidráulica para hospitais e data centers'
-        ]
-      },
-      {
-        category: '7. MANUTENÇÃO E GESTÃO HIDRÁULICA',
-        items: [
-          'Manutenção preventiva, corretiva e peditiva', 'Inspeção de redes de água e esgoto', 'Detecção de vazamentos e perdas hídricas', 'Limpeza e desobstrução de redes', 'Auditoria de consumo hídrico', 'Adequação às normas técnicas (ABNT e ambientais)'
+          '4.1 Hidráulica Industrial:', 'Redes hidráulicas industriais de alta pressão e água gelada (chiller)', 'Adutoras, sistemas de refrigeração e circulação de fluidos', 'Infraestrutura hidráulica de alta precisão para hospitais e data centers',
+          '4.2 Prevenção e Combate a Incêndio:', 'Sistemas de hidrantes, sprinklers e bombas de incêndio (NBR 13714)', 'Adequação normativa e laudos para obtenção de AVCB / CLCB', 'Compatibilização elétrica e hidráulica em metodologia BIM'
         ]
       }
     ]
   },
   {
     id: 'porto-seco',
-    title: 'Gestão de Porto Seco',
-    description: 'Operações logísticas integradas em recintos alfandegados para otimização do comércio exterior.',
+    title: 'Gestão de Portos Secos e Terminais Logísticos',
+    description: 'Operações logísticas integradas em recintos alfandegados (EADIs) e terminais intermodais para otimização do comércio exterior.',
     icon: Warehouse,
     details: [
       {
@@ -1805,8 +1742,8 @@ export const SERVICES = [
   },
   {
     id: 'paisagismo',
-    title: 'Paisagismo, Jardinagem e PRAD',
-    description: 'Projetos e execução de paisagismo, manutenção de jardins e recuperação de áreas degradadas (PRAD).',
+    title: 'Paisagismo, Jardinagem e Recuperação de Áreas (PRAD)',
+    description: 'Projetos e execução de paisagismo corporativo, manutenção de jardins e planos de recuperação de áreas degradadas (PRAD).',
     icon: Sprout,
     details: [
       {
@@ -1880,8 +1817,8 @@ export const SERVICES = [
   },
   {
     id: 'gestao-imobiliaria',
-    title: 'Gestão Imobiliária',
-    description: 'Soluções completas para gestão, regularização e valorização de ativos imobiliários.',
+    title: 'Gestão Imobiliária e de Ativos Corporativos',
+    description: 'Soluções completas para administração, regularização, avaliação e valorização estratégica de portfólios e ativos imobiliários.',
     icon: Home,
     details: [
       {
@@ -2118,8 +2055,8 @@ export const SERVICES = [
   },
   {
     id: 'ete-tratamento-esgoto',
-    title: 'ETEs - Sistemas de Tratamento de Esgoto',
-    description: 'Projetos, implantação, operação e otimização de Estações de Tratamento de Efluentes (ETEs) e sistemas de esgoto sanitário hídrico para indústrias e comércio.',
+    title: 'Saneamento e Sistemas de Tratamento de Água e Esgoto (ETA/ETE)',
+    description: 'Projetos, implantação, operação assistida e otimização de Estações de Tratamento de Água (ETA) e Esgoto (ETE) com foco em reúso hídrico.',
     icon: Droplets,
     details: [
       {
@@ -2154,8 +2091,8 @@ export const SERVICES = [
   },
   {
     id: 'servicos-ambientais-nr13-instalacoes',
-    title: 'Serviços Ambientais (Laudos de Conformidade, Licenciamento e Auditoria)',
-    description: 'Consultoria e engenharia ambiental para emissão de laudos de conformidade, licenciamento completo, auditorias ambientais e adequação regulatória de operações.',
+    title: 'Serviços Ambientais, Licenciamento e Auditoria',
+    description: 'Consultoria e engenharia ambiental para emissão de laudos de conformidade, licenciamento completo (LP/LI/LO), auditorias e adequação regulatória.',
     icon: Leaf,
     details: [
       {
@@ -2284,8 +2221,8 @@ export const SERVICES = [
   },
   {
     id: 'tecnologia-da-informacao',
-    title: 'Tecnologia da Informação',
-    description: 'Desenvolvimento de software, especialistas em TI, IA e dados, infraestrutura em nuvem, cibersegurança, automação e tecnologias avançadas.',
+    title: 'Tecnologia da Informação (Software, IA, Cloud e Cibersegurança)',
+    description: 'Desenvolvimento de software sob medida, inteligência artificial, cloud computing, governança de dados e cibersegurança corporativa.',
     icon: Server,
     details: [
       {
@@ -2412,6 +2349,646 @@ export const SERVICES = [
           'Análise de imagens',
           'Digital Twin',
           'Manutenção preditiva'
+        ]
+      }
+    ]
+  },
+  // --- NOVOS SERVIÇOS DA ESTRUTURA REVISADA ---
+  {
+    id: 'dragagem-engenharia-costeira',
+    title: 'Dragagem e Engenharia Costeira',
+    description: 'Obras marítimas e fluviais, dragagem de canais portuários, proteção e recuperação costeira com controle ambiental rigoroso.',
+    icon: Anchor,
+    details: [
+      {
+        category: '1. DRAGAGEM PORTUÁRIA, MARÍTIMA E FLUVIAL',
+        items: [
+          'Dragagem de aprofundamento e manutenção de canais de acesso e bacias de evolução',
+          'Dragagem ambiental e remoção controlada de sedimentos contaminados',
+          'Dragagem fluvial para desassoreamento de rios, canais e reservatórios',
+          'Batimetria multifeixe de alta precisão e monitoramento hidrográfico contínuo'
+        ]
+      },
+      {
+        category: '2. OBRAS MARÍTIMAS E INFRAESTRUTURA PORTUÁRIA',
+        items: [
+          'Construção e reforço de cais, píeres, dolfins de atracação e estacas-prancha',
+          'Quebra-mares, molhes de proteção hidráulica e enrocamentos costeiros',
+          'Aterros hidráulicos e consolidação de terrenos portuários e retroportuários',
+          'Inspeção subaquática e manutenção estrutural de obras marítimas'
+        ]
+      },
+      {
+        category: '3. RECUPERAÇÃO E PROTEÇÃO COSTEIRA',
+        items: [
+          'Engenharia de proteção contra erosão costeira e ressaca marítima',
+          'Engorda artificial de praias e recomposição de faixas litorâneas',
+          'Estabilização de taludes marginais e contenções com gabiões e geotêxteis',
+          'Modelagem hidrodinâmica de ondas, marés e transporte de sedimentos'
+        ]
+      },
+      {
+        category: '4. LICENCIAMENTO E CONFORMIDADE MARÍTIMA',
+        items: [
+          'Licenciamento ambiental junto ao IBAMA e órgãos estaduais costeiros',
+          'Interface regulatória com Marinha do Brasil, ANTAQ e autoridades portuárias',
+          'Monitoramento da qualidade da água, pluma de turbidez e biota marinha',
+          'Planos de gerenciamento de material dragado (bota-fora oceânico ou em terra)'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'concessoes-ppps',
+    title: 'Concessões e Parcerias Público-Privadas (PPPs)',
+    description: 'Estruturação técnica, modelagem econômico-financeira, EVTEA e gestão de contratos de concessões e PPPs de infraestrutura.',
+    icon: Landmark,
+    details: [
+      {
+        category: '1. MODELAGEM TÉCNICA E ESTUDOS DE VIABILIDADE (EVTEA)',
+        items: [
+          'Estudos de Viabilidade Técnica, Econômica e Ambiental (EVTEA)',
+          'Manifestação de Interesse Privado (MIP) e Procedimento de Manifestação de Interesse (PMI)',
+          'Modelagem de CAPEX, OPEX, fluxo de caixa e indicadores de retorno (TIR/VPL)',
+          'Matriz de alocação de riscos entre poder concedente e concessionária'
+        ]
+      },
+      {
+        category: '2. ESTRUTURAÇÃO JURÍDICO-REGULATÓRIA E LICITATÓRIA',
+        items: [
+          'Apoio técnico em editais, minutas contratuais e cadernos de encargos',
+          'Adequação às Leis nº 8.987/95, nº 11.079/04 (PPP) e Nova Lei de Licitações (14.133/21)',
+          'Estruturação de garantias públicas, fundos garantidores e project finance',
+          'Assessoria em audiências públicas e consultas regulatórias'
+        ]
+      },
+      {
+        category: '3. GESTÃO DE CONCESSIONÁRIAS E VERIFICAÇÃO INDEPENDENTE',
+        items: [
+          'Atuação como Verificador Independente (VI) de indicadores de desempenho e SLA',
+          'Monitoramento do cumprimento de marcos de investimento (CAPEX obrigatório)',
+          'Auditoria físico-financeira de contratos de concessão e reequilíbrio econômico',
+          'Gestão operacional de ativos concedidos (saneamento, rodovias, iluminação e resíduos)'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'energias-renovaveis-eficiencia',
+    title: 'Energias Renováveis e Eficiência Energética',
+    description: 'Projetos e implantação de energia solar, eólica, biomassa, biogás, hidrogênio verde, BESS e programas de eficiência energética.',
+    icon: Sun,
+    details: [
+      {
+        category: '1. GERAÇÃO SOLAR, EÓLICA E HÍBRIDA',
+        items: [
+          'Usinas solares fotovoltaicas (UFV) de solo, telhado, carport e geração distribuída',
+          'Engenharia e infraestrutura elétrica para parques eólicos onshore e offshore',
+          'Sistemas híbridos com armazenamento em baterias (BESS) e microgrids industriais',
+          'Autoprodução de energia renovável integrada ao Mercado Livre (ACL)'
+        ]
+      },
+      {
+        category: '2. BIOMASSA, BIOGÁS E HIDROGÊNIO VERDE',
+        items: [
+          'Plantas de cogeração a biomassa e aproveitamento energético de resíduos (WTE)',
+          'Biodigestores e purificação de biogás / biometano em agroindústrias e ETEs',
+          'Estudos de viabilidade e engenharia para hidrogênio verde (H₂V) e amônia renovável',
+          'Integração energética em cadeias produtivas industriais de alto consumo térmico'
+        ]
+      },
+      {
+        category: '3. EFICIÊNCIA ENERGÉTICA INDUSTRIAL E PREDIAL',
+        items: [
+          'Diagnósticos energéticos (ISO 50001) e auditoria de curva de carga e fator de potência',
+          'Retrofit luminotécnico LED, inversores de frequência e motores de alto rendimento',
+          'Sistemas de recuperação de calor residual, isolamento térmico e otimização de chillers',
+          'Contratos de performance energética com medição e verificação (IPMVP)'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'descarbonizacao-gestao-emissoes',
+    title: 'Descarbonização e Gestão de Emissões',
+    description: 'Inventários de GEE (Escopos 1, 2 e 3), planos Net Zero, créditos de carbono, transição energética e recuperação ambiental.',
+    icon: Flame,
+    details: [
+      {
+        category: '1. INVENTÁRIOS DE GEE E CONTABILIDADE DE CARBONO',
+        items: [
+          'Inventários de Gases de Efeito Estufa conforme GHG Protocol e ISO 14064 (Escopos 1, 2 e 3)',
+          'Cálculo de Pegada de Carbono de produtos e Análise de Ciclo de Vida (ACV / ISO 14067)',
+          'Verificação independente e preparação para auditorias de terceira parte e CDP',
+          'Plataformas digitais de rastreamento de emissões em tempo real na cadeia de suprimentos'
+        ]
+      },
+      {
+        category: '2. ESTRATÉGIAS NET ZERO E TRANSIÇÃO ENERGÉTICA',
+        items: [
+          'Roadmaps de descarbonização alinhados a metas baseadas na ciência (SBTi)',
+          'Substituição de combustíveis fósseis por matrizes elétricas e renováveis limpas',
+          'Eficiência de frota, eletrificação logística e redução de emissões fugitivas',
+          'Alinhamento regulatório com IFRS S2 e taxonomia sustentável financeira'
+        ]
+      },
+      {
+        category: '3. CRÉDITOS DE CARBONO E SOLUÇÕES BASEADAS NA NATUREZA',
+        items: [
+          'Estruturação e certificação de projetos de créditos de carbono (VCS/Verra, Gold Standard)',
+          'Mercado regulado (SBCE) e voluntário de carbono, além de certificados I-REC',
+          'Recuperação ambiental, reflorestamento nativo e projetos REDD+ para compensação',
+          'Neutralização certificada (Carbon Neutral) para operações, obras e eventos corporativos'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'manutencao-predial-industrial',
+    title: 'Manutenção Predial e Industrial',
+    description: 'Manutenção mecânica, elétrica, hidráulica e eletromecânica com rotinas preventivas, preditivas e corretivas sob SLA.',
+    icon: Wrench,
+    details: [
+      {
+        category: '1. MANUTENÇÃO MECÂNICA, ELÉTRICA E ELETROMECÂNICA',
+        items: [
+          'Manutenção preventiva, preditiva e corretiva em equipamentos rotativos, bombas e redutores',
+          'Manutenção de subestações, QGBTs, CCMs, geradores e sistemas de energia crítica',
+          'Manutenção hidráulica industrial e predial, redes de vapor, ar comprimido e água gelada',
+          'Adequação eletromecânica de máquinas e linhas produtivas às normas NR-10 e NR-12'
+        ]
+      },
+      {
+        category: '2. MANUTENÇÃO PREDIAL INTEGRADA',
+        items: [
+          'Conservação civil, alvenaria, esquadrias, impermeabilizações e coberturas prediais',
+          'Equipes residentes dedicadas ou atendimento volante multi-site com SLA garantido',
+          'Inspeção predial periódica (ABNT NBR 5674) e gestão de ordens de serviço via CMMS',
+          'Pronto atendimento emergencial 24/7 para falhas críticas de infraestrutura'
+        ]
+      },
+      {
+        category: '3. MANUTENÇÃO PREDITIVA E PARADAS PROGRAMADAS',
+        items: [
+          'Termografia infravermelha, análise de vibrações, ultrassom e análise de óleo lubrificante',
+          'Planejamento e execução de paradas programadas de manutenção industrial (shutdowns)',
+          'Eliminação de vazamentos, balanceamento dinâmico e alinhamento a laser de eixos',
+          'Redução de paradas não programadas e extensão da vida útil de instalações'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'gestao-ativos-manutencao',
+    title: 'Gestão de Ativos e Manutenção Especializada',
+    description: 'Inspeções industriais avançadas, engenharia de confiabilidade (RCM/TPM), gestão do ciclo de vida de ativos e PCM estratégico.',
+    icon: Settings2,
+    details: [
+      {
+        category: '1. ENGENHARIA DE CONFIABILIDADE E PCM (RCM / TPM)',
+        items: [
+          'Estruturação de Planejamento e Controle da Manutenção (PCM) e gestão ISO 55001',
+          'Manutenção Centrada em Confiabilidade (RCM) e análise de modos e efeitos de falha (FMEA)',
+          'Monitoramento de indicadores de classe mundial (MTBF, MTTR, disponibilidade e OEE)',
+          'Gestão estratégica de sobressalentes críticos e criticidade ABC de equipamentos'
+        ]
+      },
+      {
+        category: '2. INSPEÇÕES INDUSTRIAIS E INTEGRIDADE ESTRUTURAL',
+        items: [
+          'Inspeções baseadas em risco (RBI) para ativos industriais, dutos e tanques de armazenagem',
+          'Ensaios não destrutivos (END): ultrassom, líquido penetrante, partícula magnética e radiografia',
+          'Laudos de integridade mecânica e adequação normativa (NR-12, NR-13, API, ASME)',
+          'Auditoria de confiabilidade e planos de remediação de ativos críticos'
+        ]
+      },
+      {
+        category: '3. GESTÃO DO CICLO DE VIDA DOS ATIVOS (ASSET LIFECYCLE)',
+        items: [
+          'Avaliação técnica de vida útil remanescente e análise de Custo Total de Propriedade (TCO)',
+          'Implantação e parametrização de sistemas CMMS/EAM com rastreabilidade completa',
+          'Estratégia de substituição, repotenciação ou descomissionamento de ativos',
+          'Integração de telemetria IoT para manutenção prescritiva e gêmeos digitais de ativos'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'infraestrutura-rodoviaria-ferroviaria-hidroviaria',
+    title: 'Infraestrutura Rodoviária, Ferroviária e Hidroviária',
+    description: 'Projetos, construção, conservação e gestão de corredores rodoviários, malhas ferroviárias, obras de arte e hidrovias.',
+    icon: Train,
+    details: [
+      {
+        category: '1. INFRAESTRUTURA RODOVIÁRIA E OBRAS DE ARTE',
+        items: [
+          'Projetos executivos, pavimentação asfáltica e rígida, duplicação e restauração de rodovias',
+          'Conservação rodoviária rotineira e especial, sinalização viária e dispositivos de segurança',
+          'Construção e reabilitação de pontes, viadutos, passarelas e túneis (Obras de Arte Especiais)',
+          'Controle tecnológico de pavimentos (LVC, FWD, IGG) conforme manuais do DNIT e DER'
+        ]
+      },
+      {
+        category: '2. INFRAESTRUTURA FERROVIÁRIA E INTERMODAL',
+        items: [
+          'Superestrutura e infraestrutura ferroviária, ramais industriais e pátios de cruzamento',
+          'Correção geométrica de via permanente, lastro, dormentação e soldagem de trilhos',
+          'Sinalização ferroviária, sistemas de telecomunicação e passagens em nível seguras',
+          'Integração de ramais ferroviários com terminais portuários e portos secos'
+        ]
+      },
+      {
+        category: '3. INFRAESTRUTURA HIDROVIÁRIA E CORREDORES LOGÍSTICOS',
+        items: [
+          'Sinalização náutica, derrocagem, balizamento e manutenção de canais hidroviários',
+          'Terminais fluviais de transbordo, rampas ro-ro e proteção de margens navegáveis',
+          'Planejamento de corredores logísticos bioceânicos e integração multimodal no Mercosul',
+          'Monitoramento geotécnico de encostas, drenagem profunda e contenção de taludes viários'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'armazenagem-distribuicao-cargas',
+    title: 'Armazenagem, Distribuição e Gestão de Cargas',
+    description: 'Operação de centros de distribuição, terminais intermodais, armazenagem climatizada/geral, cross-docking e logística reversa.',
+    icon: Package,
+    details: [
+      {
+        category: '1. CENTROS DE DISTRIBUIÇÃO E ARMAZENAGEM ESTRATÉGICA',
+        items: [
+          'Gestão operacional de Centros de Distribuição (CDs) e armazéns gerais ou industriais',
+          'Armazenagem climatizada e controlada (cadeia fria, farmacêutica e química ANVISA/MAPA)',
+          'Operações de recebimento, conferência, endereçamento inteligente e expedição (WMS)',
+          'Inventário cíclico de alta acuracidade, picking automatizado, packing e kitting'
+        ]
+      },
+      {
+        category: '2. TERMINAIS INTERMODAIS E DISTRIBUIÇÃO',
+        items: [
+          'Operações de cross-docking, transit points e consolidação/desconsolidação de cargas',
+          'Planejamento de malhas de distribuição B2B, transferência interplantas e last mile dedicado',
+          'Gestão de pátio (YMS), agendamento de docas e otimização de turnaround de veículos',
+          'Controle de avarias, gerenciamento de riscos de carga e monitoramento de SLA (OTIF)'
+        ]
+      },
+      {
+        category: '3. LOGÍSTICA REVERSA E SUSTENTABILIDADE NA CADEIA',
+        items: [
+          'Estruturação de fluxos de logística reversa pós-consumo e pós-venda em escala nacional',
+          'Triagem, recondicionamento, retorno de embalagens retornáveis e destinação certificada',
+          'Gestão de resíduos operacionais de centros logísticos e rastreabilidade documental',
+          'Eletrificação de equipamentos de movimentação interna (empilhadeiras elétricas)'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'automacao-industrial-empresarial',
+    title: 'Automação Industrial e Empresarial',
+    description: 'IoT industrial, sensores e telemetria, monitoramento remoto, sistemas SCADA/CLP, digital twins e automação de processos.',
+    icon: Bot,
+    details: [
+      {
+        category: '1. AUTOMAÇÃO INDUSTRIAL, CLPs E SISTEMAS SCADA',
+        items: [
+          'Engenharia de automação com CLPs, IHMs, redes industriais e sistemas supervisórios SCADA',
+          'Modernização de painéis de controle, instrumentação de processo e válvulas automatizadas',
+          'Integração chão de fábrica (OT) com sistemas corporativos (MES / ERP)',
+          'Automação de utilidades industriais: ETEs, caldeiras, chillers, subestações e bombeamento'
+        ]
+      },
+      {
+        category: '2. IOT, SENSORES, TELEMETRIA E DIGITAL TWINS',
+        items: [
+          'Redes de sensores IoT industriais e prediais para temperatura, vibração, pressão e vazão',
+          'Telemetria em tempo real e monitoramento remoto 24/7 de plantas distribuídas e frotas',
+          'Construção de Gêmeos Digitais (Digital Twins) para simulação e controle operacional',
+          'Automação predial inteligente (BMS) integrada a eficiência energética e segurança'
+        ]
+      },
+      {
+        category: '3. AUTOMAÇÃO EMPRESARIAL E WORKFLOWS (RPA)',
+        items: [
+          'Robotic Process Automation (RPA) para rotinas financeiras, fiscais, RH e compras',
+          'Orquestração digital de workflows de manutenção, compras, aprovações e compliance',
+          'Agentes de inteligência artificial conectados a ERPs, CRMs e canais de atendimento',
+          'Redução de falhas manuais e ganho de escala operacional sem aumento de headcount'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'inteligencia-dados-bi',
+    title: 'Inteligência de Dados e Business Intelligence',
+    description: 'Engenharia de dados, dashboards executivos de BI, analytics operacional e modelos de análise preditiva para decisões estratégicas.',
+    icon: LineChart,
+    details: [
+      {
+        category: '1. ENGENHARIA E GOVERNANÇA DE DADOS CORPORATIVOS',
+        items: [
+          'Arquitetura de Data Warehouses, Data Lakes e pipelines ETL/ELT automatizados',
+          'Integração multi-fontes (ERP, CRM, CMMS, SCADA, IoT, planilhas e APIs externas)',
+          'Qualidade, catalogação e governança de dados em conformidade com a LGPD',
+          'Consolidação de indicadores financeiros, operacionais, ESG e de SLA em base única'
+        ]
+      },
+      {
+        category: '2. BUSINESS INTELLIGENCE (BI) E TORRES DE CONTROLE',
+        items: [
+          'Dashboards executivos interativos (Power BI, Looker, plataformas customizadas)',
+          'Torres de controle em tempo real para logística, facilities, obras e manutenção',
+          'Painéis de KPIs e OKRs por diretoria, unidade de negócio e centro de custo',
+          'Relatórios gerenciais automatizados para conselhos, investidores e auditorias'
+        ]
+      },
+      {
+        category: '3. ANÁLISE PREDITIVA E CIÊNCIA DE DADOS',
+        items: [
+          'Modelos de machine learning para manutenção preditiva e previsão de falhas de ativos',
+          'Previsão de demanda operacional, consumo energético e dimensionamento de estoques',
+          'Detecção inteligente de anomalias, desvios de contrato e riscos operacionais',
+          'Simulações de cenários e otimização estatística de custos e produtividade'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'gestao-integrada-msp-bpo',
+    title: 'Gestão Integrada de Operações e Serviços (MSP/BPO)',
+    description: 'Operação centralizada de contratos multisserviços (Managed Service Provider) e terceirização de processos de negócios (BPO).',
+    icon: Layers,
+    details: [
+      {
+        category: '1. MODELO MSP (MANAGED SERVICE PROVIDER) MULTI-ÁREAS',
+        items: [
+          'Gestão unificada de portfólios complexos de engenharia, facilities, manutenção e logística',
+          'Ponto único de governança (Single Point of Contact) com coordenação de múltiplos parceiros',
+          'Central de Operações Integrada (COI) para abertura, despacho e controle de chamados',
+          'Padronização de processos operacionais, manuais e rotinas em unidades multi-site'
+        ]
+      },
+      {
+        category: '2. BPO OPERACIONAL E ADMINISTRATIVO CORPORATIVO',
+        items: [
+          'Terceirização estruturada de backoffice operacional, documental, fiscal e técnico',
+          'Gestão de equipes alocadas com cobertura garantida, treinamento e controle de ponto',
+          'Assunção de processos críticos com metas contratuais de produtividade e qualidade',
+          'Integração tecnológica entre sistemas do cliente e plataforma operacional Greenverse'
+        ]
+      },
+      {
+        category: '3. GOVERNANÇA DE SLAS E OTIMIZAÇÃO CONTÍNUA',
+        items: [
+          'Monitoramento em tempo real de SLAs, IMRs (Índice de Medição de Resultados) e KPIs',
+          'Auditoria de qualidade em campo e planos de ação corretiva imediatos',
+          'Redução de custos operacionais via sinergia de frentes e escala de contratação',
+          'Relatórios executivos mensais de performance, economia e conformidade'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'procurement-supply-chain',
+    title: 'Procurement, Compras e Supply Chain',
+    description: 'Estruturação de compras estratégicas (Strategic Sourcing), inteligência de suprimentos e gestão resiliente da cadeia.',
+    icon: ShoppingBag,
+    details: [
+      {
+        category: '1. STRATEGIC SOURCING E COMPRAS CORPORATIVAS',
+        items: [
+          'Mapeamento de spend (Spend Analysis) e oportunidades de saving em CAPEX e OPEX',
+          'Condução técnica de processos de RFI, RFP, RFQ, leilões reversos e cotações complexas',
+          'Negociação estratégica de contratos guarda-chuva (LTA) para insumos, obras e serviços',
+          'Desenvolvimento de fornecedores alternativos e redução de dependência crítica (single-source)'
+        ]
+      },
+      {
+        category: '2. ENGENHARIA DE SUPRIMENTOS PARA OBRAS E INDÚSTRIA',
+        items: [
+          'Suprimento especializado de equipamentos industriais, materiais elétricos, mecânicos e civis',
+          'Diligenciamento técnico de fabricação em fábrica, inspeção de qualidade e expediting',
+          'Sincronização de entregas com o cronograma físico de obras e paradas industriais',
+          'Otimização tributária e logística na aquisição nacional e internacional de insumos'
+        ]
+      },
+      {
+        category: '3. CADEIA DE SUPRIMENTOS SUSTENTÁVEL (SUSTAINABLE SUPPLY CHAIN)',
+        items: [
+          'Critérios ESG e avaliação de pegada de carbono na seleção de fornecedores',
+          'Digitalização de fluxos P2P (Procure-to-Pay) e catálogos corporativos homologados',
+          'Planejamento de estoques estratégicos (S&OP) e gestão de lead times críticos',
+          'Mitigação de riscos de ruptura na cadeia de suprimentos regional e global'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'gestao-fornecedores-contratos',
+    title: 'Gestão de Fornecedores e Contratos',
+    description: 'Homologação rigorosa, auditoria trabalhista/fiscal, controle de obrigações contratuais e gestão de performance de terceiros.',
+    icon: ClipboardCheck,
+    details: [
+      {
+        category: '1. HOMOLOGAÇÃO E QUALIFICAÇÃO TÉCNICA DE FORNECEDORES',
+        items: [
+          'Due diligence cadastral, financeira, jurídica, fiscal, trabalhista e reputacional',
+          'Verificação técnica de acervos (CAT/ART), licenças ambientais, NRs e certificações ISO',
+          'Classificação de risco de terceiros (KYS – Know Your Supplier) e matriz de criticidade',
+          'Manutenção de rede homologada ativa com monitoramento contínuo de regularidade'
+        ]
+      },
+      {
+        category: '2. ADMINISTRAÇÃO E CICLO DE VIDA DE CONTRATOS (CLM)',
+        items: [
+          'Padronização de minutas, cláusulas de SLA, multas, compliance e responsabilidade solidária',
+          'Controle de vigências, reajustes contratuais, aditivos, reequilíbrios e encerramentos',
+          'Gestão de medições mensais, conferência de faturamento e glosas por descumprimento',
+          'Suporte técnico na gestão de pleitos (claims) e resolução preventiva de controvérsias'
+        ]
+      },
+      {
+        category: '3. AUDITORIA TRABALHISTA, QSMS E PERFORMANCE (IDF)',
+        items: [
+          'Conferência documental mensal de terceirizados (FGTS, INSS, folha, ASO, EPIs e NRs)',
+          'Avaliação contínua de desempenho via Índice de Desempenho de Fornecedores (IDF)',
+          'Auditorias presenciais em campo de segurança do trabalho, qualidade e conformidade ESG',
+          'Planos de melhoria ou substituição ágil de fornecedores abaixo do SLA contratado'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'gestao-projetos-pmo',
+    title: 'Gestão de Projetos e PMO',
+    description: 'Implantação e operação de Escritórios de Projetos (PMO) corporativos, governança de portfólio CAPEX e metodologias ágeis/híbridas.',
+    icon: FolderKanban,
+    details: [
+      {
+        category: '1. ESTRUTURAÇÃO E OPERAÇÃO DE PMO CORPORATIVO',
+        items: [
+          'Implantação de PMO Estratégico, Tático ou Operacional (metodologias PMI/PMBOK, PRINCE2 e Ágil)',
+          'Governança de portfólio de investimentos (CAPEX), priorização e stage-gates de aprovação',
+          'Padronização de templates, EAPs, ritos de acompanhamento e fluxos de escalonamento',
+          'Integração de dados de projetos em painéis executivos de controle físico-financeiro'
+        ]
+      },
+      {
+        category: '2. CONTROLE DE PRAZO, CUSTO, ESCOPO E RISCOS (EVM)',
+        items: [
+          'Planejamento detalhado de cronogramas (MS Project / Primavera P6) e caminho crítico',
+          'Gestão de Valor Agregado (EVM), curvas S de avanço físico e financeiro e controle de desvios',
+          'Controle rigoroso de mudanças de escopo (Change Control) e gestão ativa de riscos',
+          'Coordenação de interfaces multidisciplinares entre engenharia, compras, jurídico e operação'
+        ]
+      },
+      {
+        category: '3. COMISSIONAMENTO, HANDOVER E LIÇÕES APRENDIDAS',
+        items: [
+          'Planejamento de transição da fase de implantação para a operação assistida (ramp-up)',
+          'Auditoria de prontidão operacional (ORR) e entrega de documentação as-built',
+          'Gestão de pendências (punch list) até o recebimento definitivo sem passivos',
+          'Consolidação de lições aprendidas e benchmarking de produtividade entre projetos'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'gestao-capacidade-desempenho',
+    title: 'Gestão de Capacidade, Demanda e Desempenho Operacional',
+    description: 'Dimensionamento de capacidade produtiva e operacional, equilíbrio de demanda, produtividade e gestão rigorosa de KPIs e SLAs.',
+    icon: Activity,
+    details: [
+      {
+        category: '1. PLANEJAMENTO DE CAPACIDADE E DEMANDA',
+        items: [
+          'Estudos de capacidade instalada versus demanda projetada em plantas, frotas e equipes',
+          'Balanceamento de carga de trabalho, dimensionamento de postos e escalas operacionais',
+          'Identificação e eliminação de gargalos operacionais (Teoria das Restrições e Lean)',
+          'Planejamento de picos sazonais, expansão de turnos e planos de contingência operacional'
+        ]
+      },
+      {
+        category: '2. ENGENHARIA DE DESEMPENHO, SLAS E KPIS',
+        items: [
+          'Desenho e implantação de frameworks de KPIs, OKRs, SLAs e OLAs corporativos',
+          'Sistemas de medição de produtividade em tempo real e benchmarking entre unidades',
+          'Gestão à vista digital, rotinas de PDCA e comitês semanais de eficiência operacional',
+          'Vinculação de desempenho operacional a modelos de remuneração variável por resultados'
+        ]
+      },
+      {
+        category: '3. EXCELÊNCIA OPERACIONAL E REDUÇÃO DE CUSTOS',
+        items: [
+          'Programas Lean Six Sigma para redução de variabilidade, retrabalho e desperdícios',
+          'Mapeamento e redesenho de processos críticos (BPM) com foco em lead time e custo unitário',
+          'Auditorias de eficiência energética, materiais e aproveitamento de mão de obra',
+          'Planos estruturados de turnaround operacional com metas auditáveis de ROI'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'intermediacao-negocios-comex',
+    title: 'Intermediação, Desenvolvimento de Negócios e Comércio Exterior',
+    description: 'Originação e estruturação de negócios B2B, representação comercial estratégica, expansão internacional e operações de Comex no Mercosul.',
+    icon: Globe,
+    details: [
+      {
+        category: '1. ORIGINAÇÃO E DESENVOLVIMENTO DE NEGÓCIOS B2B',
+        items: [
+          'Mapeamento de oportunidades comerciais, abertura de contas enterprise e key account',
+          'Estruturação técnica e comercial de propostas complexas multi-serviços e turnkey',
+          'Intermediação estratégica entre demandantes, fabricantes, operadores e investidores',
+          'Estratégias de entrada em novos mercados regionais e verticais industriais'
+        ]
+      },
+      {
+        category: '2. COMÉRCIO EXTERIOR (IMPORTAÇÃO E EXPORTAÇÃO)',
+        items: [
+          'Assessoria completa em importação e exportação de máquinas, equipamentos e insumos',
+          'Classificação fiscal (NCM), habilitação no Radar/Siscomex e regimes aduaneiros especiais',
+          'Coordenação de frete internacional marítimo/aéreo/rodoviário, despacho e seguro carga',
+          'Estruturação de operações de Drawback, entreposto aduaneiro e admissão temporária'
+        ]
+      },
+      {
+        category: '3. INTEGRAÇÃO REGIONAL E CORREDOR MERCOSUL',
+        items: [
+          'Desenvolvimento de negócios cross-border no Brasil, Paraguai, Argentina, Uruguai, Chile e Bolívia',
+          'Operações integradas no Corredor Bioceânico e zonas francas / maquila regional',
+          'Conexão de cadeias industriais, logísticas e fornecedores homologados sul-americanos',
+          'Suporte regulatório, aduaneiro e societário para internacionalização de operações'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'capacitacao-desenvolvimento-empresarial',
+    title: 'Capacitação e Desenvolvimento Empresarial',
+    description: 'Treinamentos técnicos e normativos (NRs, ESG, Compliance), academias corporativas, certificação de equipes e mentoria executiva.',
+    icon: GraduationCap,
+    details: [
+      {
+        category: '1. TREINAMENTOS TÉCNICOS, NORMATIVOS E QSMS',
+        items: [
+          'Capacitação oficial em Normas Regulamentadoras: NR-10, NR-12, NR-13, NR-18, NR-33 e NR-35',
+          'Treinamentos práticos em manutenção industrial, climatização (PMOC) e segurança operacional',
+          'Formação de brigadas de emergência, CIPA e resposta a incidentes ambientais e químicos',
+          'Emissão de certificados rastreáveis, controle de reciclagem periódica e matriz de habilitação'
+        ]
+      },
+      {
+        category: '2. ESCOLA DE GOVERNANÇA, ESG E COMPLIANCE',
+        items: [
+          'Workshops e trilhas de integridade, Lei Anticorrupção, LGPD e ética corporativa',
+          'Capacitação de gestores e fornecedores em relatórios ESG, PGRS e inventários de carbono',
+          'Treinamento de fiscais de contrato e gestores de facilities em gestão por SLA e KPIs',
+          'Formação prática em Lean, gestão de projetos (PMO) e confiabilidade operacional'
+        ]
+      },
+      {
+        category: '3. UNIVERSIDADE CORPORATIVA E DESENVOLVIMENTO EXECUTIVO',
+        items: [
+          'Desenho e implantação de Academias Corporativas (presencial, híbrido e LMS digital)',
+          'Programas de desenvolvimento de lideranças operacionais, supervisores e C-Level',
+          'Avaliação de competências técnicas em campo e planos individuais de desenvolvimento',
+          'Padronização de cultura de alta performance e segurança em equipes multi-unidades'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'parcerias-consorcios-joint-ventures',
+    title: 'Parcerias Empresariais, Consórcios e Joint Ventures',
+    description: 'Estruturação e governança de consórcios técnicos, Sociedades de Propósito Específico (SPEs), alianças estratégicas e Joint Ventures.',
+    icon: Handshake,
+    details: [
+      {
+        category: '1. ESTRUTURAÇÃO DE CONSÓRCIOS E ALIANÇAS ESTRATÉGICAS',
+        items: [
+          'Formação de consórcios empresariais para licitações públicas, PPPs e grandes obras privadas',
+          'Combinação complementar de acervos técnicos, capacidade financeira e capilaridade regional',
+          'Elaboração de termos de consórcio, regras de liderança, rateio de escopo e responsabilidade',
+          'Mediação operacional entre consorciadas para entrega unificada ao cliente final'
+        ]
+      },
+      {
+        category: '2. JOINT VENTURES E SOCIEDADES DE PROPÓSITO ESPECÍFICO (SPEs)',
+        items: [
+          'Estruturação societária e operacional de Joint Ventures e SPEs para projetos dedicados',
+          'Alinhamento de acordos de acionistas, governança de conselho e mecanismos de saída',
+          'Due diligence técnica, ambiental, jurídica e operacional pré-associação',
+          'Integração de ativos, propriedade intelectual, contratos e equipes em novas operações'
+        ]
+      },
+      {
+        category: '3. ECOSSISTEMA DE CO-EXECUÇÃO E EXPANSÃO',
+        items: [
+          'Parcerias tecnológicas com fabricantes, integradores e centros de inovação internacionais',
+          'Modelos de co-investimento e compartilhamento de risco/retorno em infraestrutura e energia',
+          'Governança contínua de alianças estratégicas com auditoria de resultados e compliance',
+          'Expansão coordenada de portfólio com parceiros homologados no Brasil e Mercosul'
         ]
       }
     ]

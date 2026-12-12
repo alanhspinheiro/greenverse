@@ -233,7 +233,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                   onClick={handleGoToAllServices}
                   className="mt-2 text-primary text-xs font-bold hover:underline"
                 >
-                  Ver todos os 30 serviços
+                  Ver todos os {SERVICES.length} serviços
                 </button>
               </div>
             )}
@@ -402,7 +402,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
                 onClick={handleGoToAllServices}
                 className="w-full py-1.5 px-3 rounded-lg text-primary hover:bg-primary/10 text-center font-bold text-xs transition-colors flex items-center justify-center gap-1"
               >
-                <span>Explorar catálogo completo de 30 serviços</span>
+                <span>Explorar catálogo completo de {SERVICES.length} serviços</span>
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -552,7 +552,7 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
               onClick={handleGoToAllServices}
               className="w-full py-1.5 px-3 rounded-lg text-primary hover:bg-primary/10 text-center font-bold text-xs transition-colors flex items-center justify-center gap-1"
             >
-              <span>Explorar catálogo completo de 30 serviços</span>
+              <span>Explorar catálogo completo de {SERVICES.length} serviços</span>
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>

@@ -498,7 +498,11 @@ const ClientAreaPage = () => (
 const ServiceDetailPage = () => {
   const { serviceId } = useParams();
   const navigate = useNavigate();
-  const service = SERVICES.find((s) => s.id === serviceId);
+  const resolvedServiceId =
+    serviceId === 'instalacoes-eletricas' || serviceId === 'instalacoes-hidraulicas'
+      ? 'instalacoes-eletricas-hidraulicas'
+      : serviceId;
+  const service = SERVICES.find((s) => s.id === resolvedServiceId);
   const [activePillar, setActivePillar] = useState('all');
 
   if (!service) {
