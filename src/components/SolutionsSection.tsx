@@ -18,13 +18,6 @@ import {
   type ServiceComplianceMeta,
 } from '../data/serviceCatalog';
 
-import imgEngenharia from '../assets/images/area_engenharia_infraestrutura_1797106167449.jpg';
-import imgAmbiental from '../assets/images/area_ambiental_esg_1797106167964.jpg';
-import imgFacilities from '../assets/images/area_facilities_operacoes_1797106165827.jpg';
-import imgLogistica from '../assets/images/area_logistica_transporte_1797106168361.jpg';
-import imgTecnologia from '../assets/images/area_tecnologia_inteligencia_1797106168921.jpg';
-import imgGestao from '../assets/images/area_gestao_corporativa_1797106167774.jpg';
-
 export {
   STRATEGIC_AREAS,
   SERVICE_COMPLIANCE_META,
@@ -35,12 +28,12 @@ export {
 export type { StrategicArea, ServiceComplianceMeta };
 
 const AREA_IMAGES: Record<string, string> = {
-  'engenharia-infraestrutura': imgEngenharia,
-  'ambiental-esg': imgAmbiental,
-  'facilities-seguranca-operacoes': imgFacilities,
-  'logistica-transporte': imgLogistica,
-  'tecnologia-inteligencia': imgTecnologia,
-  'gestao-corporativa-governanca-compliance': imgGestao,
+  'engenharia-infraestrutura': '/images/engenharia-infraestrutura.jpg',
+  'ambiental-esg': '/images/ambiental-esg.jpg',
+  'facilities-seguranca-operacoes': '/images/facilities-operacoes.jpg',
+  'logistica-transporte': '/images/logistica-transporte.jpg',
+  'tecnologia-inteligencia': '/images/tecnologia-inteligencia.jpg',
+  'gestao-corporativa-governanca-compliance': '/images/gestao-corporativa.jpg',
 };
 
 const FEATURED_SERVICE_IDS: Record<string, string[]> = {
