@@ -31,14 +31,35 @@ import { DifferentialsSection } from './components/DifferentialsSection';
 import { MercosulSection } from './components/MercosulSection';
 import { ApprovedNetworkSection } from './components/ApprovedNetworkSection';
 import { ContactSection } from './components/ContactSection';
+import { CategoryPage } from './pages/CategoryPage';
+import {
+  ServiceBreadcrumbHeader,
+  ServiceApplicationAndDelivery,
+} from './components/ServiceDeliveryModel';
+import { getAreaForService, getServiceComplianceMeta } from './data/serviceCatalog';
 
 // --- Components ---
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const scrollToAnchor = () => {
+        const target = document.querySelector(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return true;
+        }
+        return false;
+      };
+      if (!scrollToAnchor()) {
+        const timer = setTimeout(scrollToAnchor, 120);
+        return () => clearTimeout(timer);
+      }
+      return;
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 
@@ -514,22 +535,16 @@ const ServiceDetailPage = () => {
     );
   }
 
-  if (serviceId === 'engenharia-industrial') {
+  if (resolvedServiceId === 'engenharia-industrial') {
     return (
-      <div className="pt-32 pb-24 min-h-screen">
+      <div className="pt-28 sm:pt-32 pb-24 min-h-screen">
         <SEO 
           title="Engenharia Industrial, Caldeiras, Vasos de Pressão e NR-13" 
           description="Soluções completas de engenharia industrial na Greenverse. Projetos, montagem eletromecânica, tubulações industriais, comissionamento e adequação rigorosa à NR-13."
           keywords="engenharia industrial, caldeiras, vasos de pressão, tubulações industriais, adequação NR-13, montagem eletromecânica, comissionamento, central de GLP, vapor"
         />
-        <div className="container mx-auto px-4">
-          <Button 
-            variant="ghost" 
-            className="mb-8 gap-2 hover:bg-primary/5 text-muted-foreground hover:text-primary transition-colors"
-            onClick={() => navigate('/')}
-          >
-            <ArrowLeft className="h-4 w-4" /> Voltar para Início
-          </Button>
+        <div className="container mx-auto px-4 max-w-6xl">
+          <ServiceBreadcrumbHeader serviceId={service.id} serviceTitle={service.title} />
 
           <div className="max-w-5xl mx-auto">
             {/* Custom Header for Engenharia Industrial */}
@@ -952,6 +967,8 @@ const ServiceDetailPage = () => {
                 </p>
               </div>
 
+              <ServiceApplicationAndDelivery serviceId={service.id} serviceTitle={service.title} />
+
               {/* CTA */}
               <div className="mt-16 bg-foreground text-background rounded-3xl p-12 text-center">
                 <h3 className="text-3xl font-bold mb-6 text-white">Precisa de um orçamento específico?</h3>
@@ -973,7 +990,7 @@ const ServiceDetailPage = () => {
     );
   }
 
-  if (serviceId === 'infraestrutura-engenharia') {
+  if (resolvedServiceId === 'infraestrutura-engenharia') {
     const specialties = [
       "Infraestrutura Urbana e Rural",
       "Pontes, Viadutos e Passarelas",
@@ -1105,15 +1122,8 @@ const ServiceDetailPage = () => {
           description="Soluções integradas de engenharia e infraestrutura para o setor público, industrial, logístico, habitacional, energético, ambiental e de infraestrutura."
           keywords="infraestrutura, engenharia civil, pré-moldados, obras industriais, saneamento, prefeituras, defensas civis, kits municipais, habitação popular"
         />
-        <div className="container mx-auto px-4">
-          {/* Back Button */}
-          <Button 
-            variant="ghost" 
-            className="mb-8 gap-2 hover:bg-primary/5 text-muted-foreground hover:text-primary transition-colors"
-            onClick={() => navigate('/')}
-          >
-            <ArrowLeft className="h-4 w-4" /> Voltar para Início
-          </Button>
+        <div className="container mx-auto px-4 max-w-6xl">
+          <ServiceBreadcrumbHeader serviceId={service.id} serviceTitle={service.title} />
 
           <div className="max-w-6xl mx-auto">
             {/* Header Section */}
@@ -1386,6 +1396,8 @@ const ServiceDetailPage = () => {
               </blockquote>
             </div>
 
+            <ServiceApplicationAndDelivery serviceId={service.id} serviceTitle={service.title} />
+
             {/* CTA */}
             <div className="mt-16 bg-slate-900 text-white rounded-3xl p-12 text-center">
               <h3 className="text-3xl font-extrabold mb-6 tracking-tight">Pronto para estruturar seu projeto?</h3>
@@ -1406,7 +1418,7 @@ const ServiceDetailPage = () => {
     );
   }
 
-  if (serviceId === 'barragens-infraestrutura-hidrica') {
+  if (resolvedServiceId === 'barragens-infraestrutura-hidrica') {
     const specialties = [
       "Construção de Barragens",
       "Reforma e Recuperação Estrutural",
@@ -1741,14 +1753,8 @@ const ServiceDetailPage = () => {
           description="Construímos, ampliamos, recuperamos e modernizamos barragens, reservatórios e estruturas hidráulicas de alta complexidade. Da concepção do projeto à operação assistida, entregamos soluções completas."
           keywords="construção de barragens, segurança de barragens, paebm, psb, obras hidráulicas, terraplenagem pesada, desassoreamento, dragagem, contenção, dambrake"
         />
-        <div className="container mx-auto px-4">
-          <Button 
-            variant="ghost" 
-            className="mb-8 gap-2 hover:bg-primary/5 text-muted-foreground hover:text-primary transition-colors"
-            onClick={() => navigate('/')}
-          >
-            <ArrowLeft className="h-4 w-4" /> Voltar para Início
-          </Button>
+        <div className="container mx-auto px-4 max-w-6xl">
+          <ServiceBreadcrumbHeader serviceId={service.id} serviceTitle={service.title} />
 
           <div className="max-w-6xl mx-auto">
             {/* Custom Header */}
@@ -1989,6 +1995,8 @@ const ServiceDetailPage = () => {
               </div>
             </div>
 
+            <ServiceApplicationAndDelivery serviceId={service.id} serviceTitle={service.title} />
+
             {/* CTA */}
             <div className="mt-16 bg-slate-950 text-white rounded-3xl p-10 md:p-14 text-center relative overflow-hidden">
               <div className="absolute top-0 left-0 w-40 h-40 bg-primary/20 rounded-full blur-3xl -z-10"></div>
@@ -2011,22 +2019,16 @@ const ServiceDetailPage = () => {
     );
   }
 
-  if (serviceId === 'servicos-ambientais-nr13-instalacoes') {
+  if (resolvedServiceId === 'servicos-ambientais-nr13-instalacoes') {
     return (
-      <>
+      <div className="pt-28 sm:pt-32 pb-24 min-h-screen">
         <SEO 
           title="Serviços Ambientais | Licenciamento, Gestão de Resíduos e Saneamento" 
           description="A Greenverse oferece soluções completas em consultoria, gestão e engenharia ambiental, auxiliando empresas, empreendimentos e organizações a atenderem às exigências legais, reduzirem riscos ambientais e desenvolverem suas atividades de forma sustentável e segura."
           keywords="licenciamento ambiental, gestão de resíduos, logística reversa, estudos ambientais, remediação de áreas contaminadas, perícia ambiental, auditoria ambiental, ETE, ETA, tratamento de esgoto"
         />
-        <div className="container mx-auto px-4">
-          <Button 
-            variant="ghost" 
-            className="mb-8 gap-2 hover:bg-primary/5 text-muted-foreground hover:text-primary transition-colors"
-            onClick={() => navigate('/')}
-          >
-            <ArrowLeft className="h-4 w-4" /> Voltar para Início
-          </Button>
+        <div className="container mx-auto px-4 max-w-6xl">
+          <ServiceBreadcrumbHeader serviceId={service.id} serviceTitle={service.title} />
 
           <div className="max-w-5xl mx-auto">
             {/* Custom Header for Serviços Ambientais */}
@@ -2828,6 +2830,8 @@ const ServiceDetailPage = () => {
               </p>
             </div>
 
+            <ServiceApplicationAndDelivery serviceId={service.id} serviceTitle={service.title} />
+
             {/* CTA */}
             <div className="mt-16 bg-foreground text-background rounded-3xl p-12 text-center">
               <h3 className="text-3xl font-bold mb-6 text-white">Pronto para regularizar sua operação?</h3>
@@ -2843,98 +2847,111 @@ const ServiceDetailPage = () => {
             </div>
           </div>
         </div>
-      </>
+      </div>
     );
   }
 
+  const area = getAreaForService(service.id);
+  const complianceMeta = getServiceComplianceMeta(service.id);
+
   return (
-    <div className="pt-32 pb-24 min-h-screen">
+    <div className="pt-28 sm:pt-32 pb-24 min-h-screen">
       <SEO 
-        title={`${service.title} | Soluções Especializadas`} 
+        title={`${service.title} | ${area.title} | Greenverse`} 
         description={service.description}
       />
-      <div className="container mx-auto px-4">
-        <Button 
-          variant="ghost" 
-          className="mb-8 gap-2 hover:bg-primary/5 text-muted-foreground hover:text-primary transition-colors"
-          onClick={() => navigate('/')}
-        >
-          <ArrowLeft className="h-4 w-4" /> Voltar para Início
-        </Button>
+      <div className="container mx-auto px-4 max-w-6xl">
+        <ServiceBreadcrumbHeader serviceId={service.id} serviceTitle={service.title} />
 
         <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col md:flex-row items-start gap-8 mb-16">
-            <div className="bg-primary/10 p-6 rounded-2xl">
-              <service.icon className="h-12 w-12 text-primary" />
+          <div className="flex flex-col md:flex-row items-start gap-8 mb-14">
+            <div className={`p-6 rounded-2xl shrink-0 ${area.colorClasses.iconBg}`}>
+              <service.icon className="h-12 w-12" />
             </div>
             <div>
-              <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20 border-none px-3 py-1">Solução Especializada</Badge>
-              <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{service.title}</h1>
-              <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground tabular-nums mb-3">
+                <span className={`font-semibold ${area.colorClasses.iconText}`}>
+                  Área {area.number} · {area.title}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono text-foreground/80">{complianceMeta.sla}</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 text-balance">
+                {service.title}
+              </h1>
+              <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl">
                 {service.description}
               </p>
             </div>
           </div>
 
           {service.details ? (
-            <div className="space-y-12">
-              <div className="bg-primary/5 rounded-3xl p-8 border border-primary/10">
-                <h3 className="text-xl font-bold mb-2 flex items-center gap-3">
+            <div className="space-y-10">
+              <div className="bg-primary/5 rounded-2xl p-6 sm:p-8 border border-primary/10">
+                <h3 className="text-xl font-bold mb-1.5 flex items-center gap-3">
                   <FileText className="h-5 w-5 text-primary" />
-                  Escopo Detalhado do Serviço
+                  Escopo Técnico da Solução
                 </h3>
-                <p className="text-muted-foreground text-sm uppercase tracking-wider font-semibold">
-                  Lista completa de especificações técnicas
+                <p className="text-muted-foreground text-xs sm:text-sm font-medium">
+                  Especificações técnicas, normas aplicáveis e entregas operacionais cobertas por esta frente.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {service.details.map((section: any, idx: number) => (
                   <motion.div 
                     key={idx}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.05 }}
+                    transition={{ delay: Math.min(idx * 0.04, 0.16) }}
                     viewport={{ once: true }}
-                    className="bg-card p-6 rounded-2xl border border-border/50 hover:border-primary/20 transition-all shadow-sm hover:shadow-md"
+                    className="bg-card p-6 rounded-2xl border border-border/70 hover:border-primary/25 transition-all shadow-xs"
                   >
                     <h4 className="font-bold text-lg text-primary flex items-center gap-3 border-b border-primary/10 pb-4 mb-4">
-                      <span className="flex-shrink-0 bg-primary w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-bold">
+                      <span className="flex-shrink-0 bg-primary w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-bold tabular-nums">
                         {idx + 1}
                       </span>
                       {section.category}
                     </h4>
-                    <ul className="space-y-3">
+                    <ul className="space-y-2.5">
                       {section.items.map((item: string, itemIdx: number) => (
-                        <li key={itemIdx} className="flex items-start gap-3 text-sm text-foreground/80 leading-relaxed">
-                          <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary/40 flex-shrink-0" />
-                          {item}
+                        <li key={itemIdx} className="flex items-start gap-2.5 text-sm text-foreground/85 leading-relaxed">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 text-primary/70 flex-shrink-0" />
+                          <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </motion.div>
                 ))}
               </div>
-              
-              <div className="mt-16 bg-foreground text-background rounded-3xl p-12 text-center">
-                <h3 className="text-3xl font-bold mb-6">Precisa de um orçamento específico?</h3>
-                <p className="text-background/70 mb-8 max-w-xl mx-auto">Nossos engenheiros e consultores estão prontos para analisar seu projeto e entregar uma proposta personalizada sob medida.</p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button size="lg" className="h-14 px-8 bg-primary hover:bg-primary/90 text-white" onClick={() => navigate('/#contato')}>
-                    Solicitar Proposta Agora
-                  </Button>
-                  <Button size="lg" variant="outline" className="h-14 px-8 border-white/20 bg-transparent hover:bg-white/10 text-white" onClick={() => navigate('/#contato')}>
-                    Quero estruturar uma demanda
-                  </Button>
-                </div>
-              </div>
             </div>
           ) : (
-            <div className="bg-muted/50 rounded-3xl p-12 text-center border-2 border-dashed border-border">
-              <p className="text-muted-foreground">Conteúdo detalhado em desenvolvimento para este serviço.</p>
-              <Button variant="link" className="mt-4 text-primary" onClick={() => navigate('/')}>Consultar nossa equipe</Button>
+            <div className="bg-muted/40 rounded-2xl p-10 text-center border border-border/80">
+              <p className="text-muted-foreground mb-3">
+                Escopo técnico estruturado sob demanda com base no diagnóstico operacional da unidade.
+              </p>
+              <Button variant="outline" onClick={() => navigate('/#contato')}>
+                Solicitar especificação técnica
+              </Button>
             </div>
           )}
+
+          <ServiceApplicationAndDelivery serviceId={service.id} serviceTitle={service.title} />
+
+          <div className="mt-14 bg-foreground text-background rounded-3xl p-10 sm:p-12 text-center">
+            <h3 className="text-2xl sm:text-3xl font-bold mb-4">Precisa estruturar esta solução na sua operação?</h3>
+            <p className="text-background/75 mb-8 max-w-xl mx-auto text-sm sm:text-base">
+              Nossos engenheiros e consultores estão prontos para realizar o diagnóstico técnico e apresentar uma proposta corporativa sob medida.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" className="h-12 sm:h-14 px-8 bg-primary hover:bg-primary/90 text-white" onClick={() => navigate('/#contato')}>
+                Solicitar Proposta Agora
+              </Button>
+              <Button size="lg" variant="outline" className="h-12 sm:h-14 px-8 border-white/20 bg-transparent hover:bg-white/10 text-white" onClick={() => navigate('/#contato')}>
+                Quero estruturar uma demanda
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2953,6 +2970,7 @@ export default function App() {
           <main>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/categoria/:areaId" element={<CategoryPage />} />
               <Route path="/servicos/:serviceId" element={<ServiceDetailPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/area-cliente" element={<ClientAreaPage />} />

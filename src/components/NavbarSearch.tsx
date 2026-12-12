@@ -93,33 +93,15 @@ export const NavbarSearch: React.FC<NavbarSearchProps> = ({
     setSelectedIndex(0);
   }, [query]);
 
-  // Handle service selection: open Side Scope Drawer in-place when on home page
+  // Handle service selection: navigate directly to the Level 3 dedicated service page
   const handleSelectService = (serviceId: string) => {
-    const activeQuery = query.trim();
+    const resolvedId =
+      serviceId === 'instalacoes-eletricas' || serviceId === 'instalacoes-hidraulicas'
+        ? 'instalacoes-eletricas-hidraulicas'
+        : serviceId;
     setIsOpen(false);
     setQuery('');
-    if (location.pathname === '/') {
-      const el = document.getElementById('servicos');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-      window.dispatchEvent(
-        new CustomEvent('greenverse:open-service-drawer', {
-          detail: { serviceId, query: activeQuery },
-        })
-      );
-    } else {
-      navigate('/');
-      setTimeout(() => {
-        const el = document.getElementById('servicos');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-        window.dispatchEvent(
-          new CustomEvent('greenverse:open-service-drawer', {
-            detail: { serviceId, query: activeQuery },
-          })
-        );
-      }, 250);
-    }
+    navigate(`/servicos/${resolvedId}`);
     onSelect?.();
   };
 
