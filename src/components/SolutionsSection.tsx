@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowUpRight, ArrowRight, Eye, CheckCircle2, 
-  HardHat, Leaf, Building2, ShieldCheck, Cpu, Truck, Briefcase,
+  HardHat, Leaf, Building2, Cpu, Truck, Briefcase,
   Layers, Search, Sparkles, PhoneCall, ChevronRight,
   ExternalLink, Check, X, Filter, Target
 } from 'lucide-react';
@@ -24,7 +24,7 @@ export interface StrategicArea {
   description: string;
   tagline: string;
   icon: React.ComponentType<{ className?: string }>;
-  accentColor: 'amber' | 'emerald' | 'blue' | 'cyan' | 'rose' | 'purple' | 'indigo';
+  accentColor: 'amber' | 'emerald' | 'blue' | 'cyan' | 'purple' | 'indigo';
   colorClasses: {
     title: string;
     arrow: string;
@@ -48,8 +48,8 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     title: 'Engenharia & Infraestrutura',
     shortTitle: 'Engenharia & Infraestrutura',
     badgeLabel: 'Engenharia',
-    description: 'Obras civis e industriais, infraestrutura pesada, instalações prediais, adequações técnicas (NR-13), terraplanagem e fiscalização de ponta a ponta.',
-    tagline: 'Execução técnica de alta precisão com conformidade normativa, cronogramas rigorosos e segurança operacional.',
+    description: 'Foco em obras, mecânica industrial (NR-13, caldeiras e vasos de pressão), infraestrutura pesada, retrofit e instalações elétricas e hidráulicas.',
+    tagline: 'Execução técnica de alta precisão com foco em obras civis e industriais, mecânica NR-13 e infraestrutura pesada.',
     icon: HardHat,
     accentColor: 'amber',
     colorClasses: {
@@ -76,7 +76,7 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'instalacoes-hidraulicas',
       'barragens-infraestrutura-hidrica',
     ],
-    keyHighlights: ['Adequação NR-13 & NBRs', 'Obras Civis & Industriais', 'Fiscalização Técnica', 'Infraestrutura Hídrica'],
+    keyHighlights: ['Mecânica & NR-13', 'Infraestrutura Pesada', 'Obras Civis & Retrofit', 'Elétrica, Hidráulica & Barragens'],
   },
   {
     id: 'ambiental-esg',
@@ -84,8 +84,8 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     title: 'Ambiental & ESG',
     shortTitle: 'Ambiental & ESG',
     badgeLabel: 'Ambiental & ESG',
-    description: 'Consultoria estratégica ESG, inventário de emissões (GEE), licenciamento ambiental, gestão integral de resíduos, ETEs e transição energética.',
-    tagline: 'Sustentabilidade corporativa mensurável, conformidade legal contínua e valorização de fluxos industriais circulares.',
+    description: 'Foco em conformidade regulatória, laudos ambientais, licenciamento, auditoria, gestão de resíduos (PGRS), ETEs e transição energética.',
+    tagline: 'Conformidade regulatória ambiental, laudos técnicos, saneamento de efluentes e transição sustentável corporativa.',
     icon: Leaf,
     accentColor: 'emerald',
     colorClasses: {
@@ -107,16 +107,16 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'mercado-livre-energia',
       'servicos-ambientais-nr13-instalacoes',
     ],
-    keyHighlights: ['Padrões GRI, SASB & IFRS', 'Licenciamento LP / LI / LO', 'PGRS & Logística Reversa', 'Transição Net Zero'],
+    keyHighlights: ['Soluções ESG & Auditoria', 'PGRS & Logística Reversa', 'ETEs & Saneamento', 'Mercado Livre de Energia (ACL)'],
   },
   {
-    id: 'facilities-operacoes',
+    id: 'facilities-seguranca-operacoes',
     number: '03',
-    title: 'Facilities & Operações',
-    shortTitle: 'Facilities & Operações',
-    badgeLabel: 'Facilities',
-    description: 'Manutenção predial integrada, conservação técnica, PMOC climatização, pintura predial, paisagismo, controle sanitário e serviços gerais.',
-    tagline: 'Gestão operacional contínua, alta disponibilidade de instalações e valorização dos ativos prediais corporativos.',
+    title: 'Facilities, Segurança & Operações',
+    shortTitle: 'Facilities, Segurança & Operações',
+    badgeLabel: 'Facilities & Seg.',
+    description: 'Categoria unificada que integra manutenção predial, conservação, PMOC, paisagismo, controle de pragas (CIP), suporte operacional e proteção patrimonial.',
+    tagline: 'Gestão operacional contínua, alta disponibilidade de instalações e proteção patrimonial integrada sob SLA único.',
     icon: Building2,
     accentColor: 'blue',
     colorClasses: {
@@ -132,6 +132,7 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       pillActive: 'bg-blue-600 text-white border-blue-600 shadow-xs',
     },
     serviceIds: [
+      'seguranca',
       'facilities',
       'servicos-gerais',
       'pmoc-climatizacao',
@@ -139,7 +140,7 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'paisagismo',
       'pragas',
     ],
-    keyHighlights: ['SLA Centralizado', 'PMOC Conforme Lei 13.589', 'Auditorias ANVISA', 'Manutenção Preventiva'],
+    keyHighlights: ['Segurança & Vigilância 24/7', 'Facilities & Serviços Gerais', 'PMOC & Pintura Predial', 'Paisagismo & Pragas (CIP)'],
   },
   {
     id: 'logistica-transporte',
@@ -147,8 +148,8 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
     title: 'Logística & Transporte',
     shortTitle: 'Logística & Transporte',
     badgeLabel: 'Logística',
-    description: 'Movimentação multimodal de cargas, armazenagem estratégica, gestão de portos secos (EADI) e operação técnica de infraestrutura aeroportuária.',
-    tagline: 'Rastreabilidade contínua de cargas, cadeias de suprimento ágeis e operações aduaneiras e aeroportuárias especializadas.',
+    description: 'Foco em corredores logísticos, transporte de cargas especiais e frota dedicada, gestão aduaneira de portos secos e operações aeroportuárias.',
+    tagline: 'Rastreabilidade contínua de cargas, frotas dedicadas e operações aduaneiras e aeroportuárias especializadas.',
     icon: Truck,
     accentColor: 'cyan',
     colorClasses: {
@@ -168,43 +169,16 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'porto-seco',
       'gestao-aeroportuaria',
     ],
-    keyHighlights: ['Transporte Multimodal', 'Terminais Aduaneiros (EADI)', 'Operações Aeroportuárias ANAC', 'Gestão de Frotas & Tracking'],
-  },
-  {
-    id: 'seguranca-patrimonial',
-    number: '05',
-    title: 'Segurança Patrimonial',
-    shortTitle: 'Segurança Patrimonial',
-    badgeLabel: 'Segurança',
-    description: 'Vigilância patrimonial armada e desarmada, segurança eletrônica com CFTV inteligente, controle de acesso biométrico e monitoramento 24/7.',
-    tagline: 'Proteção física e eletrônica de ativos críticos, prevenção de perdas e resposta tática em tempo real.',
-    icon: ShieldCheck,
-    accentColor: 'rose',
-    colorClasses: {
-      title: 'text-rose-700 dark:text-rose-400 group-hover:text-rose-600',
-      arrow: 'text-rose-600 dark:text-rose-400 group-hover:text-rose-500',
-      badge: 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/30',
-      iconBg: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 group-hover:bg-rose-600 group-hover:text-white',
-      iconText: 'text-rose-600 dark:text-rose-400',
-      cardBorderHover: 'hover:border-rose-500/50 hover:shadow-rose-500/10',
-      cardActiveBorder: 'border-rose-500 shadow-md ring-2 ring-rose-500/20 bg-rose-500/5',
-      ctaButton: 'text-rose-700 dark:text-rose-300 hover:bg-rose-500/15 border-rose-500/30 bg-rose-500/5',
-      bannerGradient: 'from-rose-500/10 via-rose-500/5 to-transparent border-rose-500/30',
-      pillActive: 'bg-rose-600 text-white border-rose-600 shadow-xs',
-    },
-    serviceIds: [
-      'seguranca',
-    ],
-    keyHighlights: ['Vigilância 24/7 & Portaria', 'CFTV Analítico & IA', 'Controle Biométrico', 'Gestão de Riscos Físicos'],
+    keyHighlights: ['Cargas Especiais & Frota Dedicada', 'Gestão de Porto Seco (EADI)', 'Operações Aeroportuárias ANAC', 'Corredores Logísticos'],
   },
   {
     id: 'tecnologia-inteligencia',
-    number: '06',
+    number: '05',
     title: 'Tecnologia & Inteligência',
     shortTitle: 'Tecnologia & Inteligência',
     badgeLabel: 'Tecnologia',
-    description: 'Infraestrutura de TI, cloud computing, cibersegurança corporativa, adequação à LGPD, aerofotogrametria com drones (UAVs) e gêmeos digitais.',
-    tagline: 'Transformação digital segura, inteligência geoespacial de alta precisão e proteção integral de dados e sistemas.',
+    description: 'Foco em inovação, software, inteligência artificial, cloud computing, cibersegurança e monitoramento aéreo de precisão com drones (UAVs).',
+    tagline: 'Transformação digital com IA e cloud segura, aliada à inteligência geoespacial e monitoramento aéreo de alta precisão.',
     icon: Cpu,
     accentColor: 'purple',
     colorClasses: {
@@ -223,16 +197,16 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'tecnologia-da-informacao',
       'projetos',
     ],
-    keyHighlights: ['Cibersegurança & SOC', 'LGPD & Cloud TI', 'Drones UAV & Mapeamento 3D', 'Digital Twin & GIS/BIM'],
+    keyHighlights: ['Software, IA & Cloud', 'Cibersegurança & LGPD', 'Aerofotogrametria com Drones', 'Monitoramento Aéreo & GIS'],
   },
   {
     id: 'gestao-corporativa-governanca-compliance',
-    number: '07',
+    number: '06',
     title: 'Gestão Corporativa, Governança & Compliance',
     shortTitle: 'Gestão Corporativa, Governança & Compliance',
     badgeLabel: 'Gestão & Compliance',
-    description: 'Administração executiva e BPO, programas de integridade e compliance regulatório, gestão de riscos corporativos e gestão estratégica imobiliária.',
-    tagline: 'Integridade institucional, transparência societária, eficiência administrativa e valorização de portfólios corporativos.',
+    description: 'Foco em diretoria executiva, administração corporativa, blindagem jurídica, programas de compliance e gestão estratégica de ativos imobiliários.',
+    tagline: 'Governança societária, blindagem jurídica e integridade institucional combinadas à gestão estratégica de ativos.',
     icon: Briefcase,
     accentColor: 'indigo',
     colorClasses: {
@@ -252,7 +226,7 @@ export const STRATEGIC_AREAS: StrategicArea[] = [
       'compliance',
       'gestao-imobiliaria',
     ],
-    keyHighlights: ['Programas de Integridade', 'Governança Societária', 'Gestão Executiva & BPO', 'Gestão de Ativos Imobiliários'],
+    keyHighlights: ['Diretoria & Administração', 'Blindagem Jurídica & Compliance', 'Governança Corporativa', 'Gestão Imobiliária de Ativos'],
   },
 ];
 
@@ -264,8 +238,8 @@ export const getAreaForService = (serviceId: string): StrategicArea => {
 // Tags helper for every service
 export const getTagsForService = (id: string): string[] => {
   const map: Record<string, string[]> = {
-    // 1 - Engenharia & Infraestrutura
-    'engenharia-industrial': ['Adequação NR-13', 'Caldeiras e Vasos', 'Inspeção Técnica'],
+    // 01 - Engenharia & Infraestrutura
+    'engenharia-industrial': ['Adequação Mecânica NR-13', 'Caldeiras e Vasos', 'Inspeção Técnica'],
     'infraestrutura-engenharia': ['Infraestrutura Pesada', 'Obras de Arte', 'Drenagem & Redes'],
     'construcao': ['Construção Civil', 'Montagens Industriais', 'Turnkey'],
     'construcao-sustentavel': ['LEED & AQUA-HQE', 'Eficiência Hídrica', 'Materiais Verdes'],
@@ -276,37 +250,35 @@ export const getTagsForService = (id: string): string[] => {
     'instalacoes-hidraulicas': ['Redes de Distribuição', 'Sistemas de Bombeamento', 'Prevenção de Incêndio'],
     'barragens-infraestrutura-hidrica': ['Segurança de Barragens', 'Obras Hidráulicas', 'Controle de Cheias'],
 
-    // 2 - Ambiental & ESG
+    // 02 - Ambiental & ESG
     'licenciamento': ['Padrões ESG (GRI/IFRS)', 'LP, LI e LO', 'Conformidade Legal'],
     'residuos': ['PGRS Corporativo', 'Logística Reversa', 'Coleta & Destinação'],
     'ete-tratamento-esgoto': ['Tratamento de Efluentes', 'Reúso de Água', 'Conformidade CONAMA'],
     'mercado-livre-energia': ['Migração ACL', 'Energia Renovável', 'Gestão de Fatura & I-REC'],
-    'servicos-ambientais-nr13-instalacoes': ['Inspeções NR-13', 'Laudos Ambientais', 'Prevenção de Riscos'],
+    'servicos-ambientais-nr13-instalacoes': ['Laudos de Conformidade', 'Licenciamento Ambiental', 'Auditoria Ambiental'],
 
-    // 3 - Facilities & Operações
+    // 03 - Facilities, Segurança & Operações
+    'seguranca': ['Vigilância Patrimonial', 'Controle Eletrônico', 'Monitoramento 24/7'],
     'facilities': ['Gestão Predial Integrada', 'SLA Centralizado', 'Operações Contínuas'],
     'servicos-gerais': ['Conservação & Limpeza', 'Higienização Técnica', 'Apoio Operacional'],
     'pmoc-climatizacao': ['PMOC Conforme Lei 13.589', 'Qualidade do Ar', 'Manutenção Climatização'],
     'pintura-predial': ['Pintura em Altura (NR-35)', 'Tratamento de Fachadas', 'Impermeabilização'],
-    'paisagismo': ['Manutenção Verde', 'Projetos Paisagísticos', 'Poda & Conservação'],
-    'pragas': ['CIP - Controle Integrado', 'Auditoria Sanitária', 'Laudos ANVISA'],
+    'paisagismo': ['Manutenção Verde', 'Projetos Paisagísticos', 'PRAD & Conservação'],
+    'pragas': ['CIP Integrado', 'Auditoria Sanitária', 'Laudos ANVISA'],
 
-    // 4 - Logística & Transporte
-    'logistica': ['Gestão de Cargas', 'Armazenagem Dedicada', 'Rastreamento & Frota'],
+    // 04 - Logística & Transporte
+    'logistica': ['Cargas Especiais', 'Frota Dedicada', 'Rastreamento & Supply'],
     'porto-seco': ['Operações Aduaneiras', 'Entreposto Tributário', 'Cross-Docking'],
     'gestao-aeroportuaria': ['Ground Handling', 'Operações de Pátio', 'Normas ANAC'],
 
-    // 5 - Segurança Patrimonial
-    'seguranca': ['Vigilância Patrimonial', 'Controle Eletrônico', 'Monitoramento 24/7'],
+    // 05 - Tecnologia & Inteligência
+    'tecnologia-da-informacao': ['Software & IA', 'Cloud & Cibersegurança', 'Adequação LGPD'],
+    'projetos': ['Drones & UAVs', 'Mapeamento 2D/3D', 'Monitoramento Aéreo'],
 
-    // 6 - Tecnologia & Inteligência
-    'tecnologia-da-informacao': ['Cibersegurança', 'Infraestrutura Cloud & TI', 'Adequação LGPD'],
-    'projetos': ['Drones & UAVs', 'Mapeamento 2D/3D', 'Ortofotos & GIS'],
-
-    // 7 - Gestão Corporativa, Governança & Compliance
-    'administracao': ['BPO Administrativo', 'Governança Corporativa', 'Auditoria Operacional'],
-    'compliance': ['Integridade & Ética', 'Due Diligence', 'Canal de Denúncias'],
-    'gestao-imobiliaria': ['Gestão de Ativos', 'Vistorias Técnicas', 'Contratos & Ocupação'],
+    // 06 - Gestão Corporativa, Governança & Compliance
+    'administracao': ['Diretoria & BPO', 'Governança Corporativa', 'Auditoria Operacional'],
+    'compliance': ['Blindagem Jurídica', 'Due Diligence', 'Canal de Denúncias'],
+    'gestao-imobiliaria': ['Gestão Corporativa', 'Gestão de Ativos', 'Contratos & Ocupação'],
   };
   return map[id] || ['Gestão Técnica', 'Conformidade', 'Execução Especializada'];
 };
@@ -743,23 +715,23 @@ export const SolutionsSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* 1. TOP-LEVEL STRATEGIC AREAS CARDS (7 Strategic Areas in 4-column desktop grid) */}
+        {/* 1. TOP-LEVEL STRATEGIC AREAS CARDS (6 Unified Strategic Areas in balanced 3-column desktop grid) */}
         <div className="mb-14">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary inline-block"></span>
-                7 Áreas Estratégicas de Soluções · Filtre por categoria ou navegue livremente
+                6 Áreas Estratégicas de Soluções · Filtre por categoria ou navegue livremente
               </span>
             </div>
 
             <div className="text-xs font-mono text-muted-foreground">
-              {matchingAreasCount} de 7 áreas com serviços disponíveis
+              {matchingAreasCount} de {STRATEGIC_AREAS.length} áreas com serviços disponíveis
             </div>
           </div>
 
-          {/* 7 Strategic Area Cards + 1 Full Catalog Overview Card in a balanced 4-column desktop grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* 6 Strategic Area Cards in a balanced 3-column desktop grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {STRATEGIC_AREAS.map((area, idx) => {
               const AreaIcon = area.icon;
               const isSelected = selectedAreaId === area.id;
@@ -774,7 +746,7 @@ export const SolutionsSection: React.FC = () => {
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ 
                     duration: 0.5, 
-                    delay: (idx % 4) * 0.08, 
+                    delay: (idx % 3) * 0.08, 
                     ease: [0.21, 0.47, 0.32, 0.98] 
                   }}
                   className="h-full"
@@ -869,68 +841,6 @@ export const SolutionsSection: React.FC = () => {
                 </motion.div>
               );
             })}
-
-            {/* 8th Balanced Grid Card: Full Portfolio Overview / Reset Filter */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{
-                duration: 0.5,
-                delay: 3 * 0.08,
-                ease: [0.21, 0.47, 0.32, 0.98]
-              }}
-              className="h-full"
-            >
-              <button
-                onClick={() => setSelectedAreaId('all')}
-                className={`w-full h-full text-left p-5 rounded-2xl border transition-all duration-300 ease-out transform-gpu hover:scale-105 hover:shadow-xl relative hover:z-20 flex flex-col justify-between group overflow-hidden ${
-                  selectedAreaId === 'all'
-                    ? 'border-primary/60 bg-gradient-to-br from-primary/10 via-card to-emerald-500/5 shadow-md ring-2 ring-primary/20'
-                    : 'border-dashed border-border/90 bg-muted/30 hover:bg-card hover:border-primary/50 shadow-xs'
-                }`}
-              >
-                <div className="relative z-10">
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                        selectedAreaId === 'all'
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground'
-                      }`}>
-                        <Layers className="h-4 w-4" />
-                      </div>
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-primary/10 text-primary">
-                        7 ÁREAS
-                      </span>
-                    </div>
-
-                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <Sparkles className="h-4 w-4" />
-                    </div>
-                  </div>
-
-                  <h3 className="text-sm sm:text-base font-bold mb-2 leading-snug text-foreground group-hover:text-primary transition-colors">
-                    Portfólio Completo
-                  </h3>
-
-                  <p className="text-xs text-muted-foreground leading-relaxed font-normal line-clamp-3 mb-4">
-                    Visualize todas as {SERVICES.length} soluções técnicas integradas das 7 áreas estratégicas da Greenverse em uma única matriz.
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-border/50 relative z-10 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-muted-foreground">
-                    {SERVICES.length} soluções totais
-                  </span>
-                  <span className={`text-[10px] font-bold uppercase tracking-wider ${
-                    selectedAreaId === 'all' ? 'text-primary font-extrabold' : 'text-muted-foreground/80 group-hover:text-foreground'
-                  }`}>
-                    {selectedAreaId === 'all' ? 'Exibindo Tudo ✓' : 'Ver Todas'}
-                  </span>
-                </div>
-              </button>
-            </motion.div>
           </div>
 
           {/* Quick Filter Pill for All Services */}

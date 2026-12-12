@@ -2154,9 +2154,9 @@ export const SERVICES = [
   },
   {
     id: 'servicos-ambientais-nr13-instalacoes',
-    title: 'Serviços Ambientais (NR-13 e Instalações)',
-    description: 'Serviços especializados em engenharia de segurança, inspeção de caldeiras, vasos de pressão, testes hidrostáticos, controle de conformidade regulatória e adequação completa de instalações industriais.',
-    icon: HardHat,
+    title: 'Serviços Ambientais (Laudos de Conformidade, Licenciamento e Auditoria)',
+    description: 'Consultoria e engenharia ambiental para emissão de laudos de conformidade, licenciamento completo, auditorias ambientais e adequação regulatória de operações.',
+    icon: Leaf,
     details: [
       {
         category: '1. INSPEÇÃO E SEGURANÇA DE CALDEIRAS (NR-13)',
