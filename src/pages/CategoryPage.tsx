@@ -83,7 +83,15 @@ export const CategoryPage: React.FC = () => {
         <p className="text-sm text-muted-foreground mb-6">
           A área estratégica solicitada não está disponível. Explore nossas seis frentes principais.
         </p>
-        <Button onClick={() => navigate('/#servicos')}>Voltar para Soluções</Button>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button onClick={() => navigate('/')}>
+            <ArrowLeft className="h-4 w-4 mr-1.5" />
+            <span>Voltar para o início</span>
+          </Button>
+          <Button variant="outline" onClick={() => navigate('/#servicos')}>
+            Ver todas as áreas
+          </Button>
+        </div>
       </div>
     );
   }
@@ -101,7 +109,7 @@ export const CategoryPage: React.FC = () => {
         {/* Top Breadcrumb Navigation */}
         <nav
           aria-label="Navegação estrutural"
-          className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-8"
+          className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-4"
         >
           <Link to="/" className="hover:text-foreground transition-colors">
             Início
@@ -115,6 +123,18 @@ export const CategoryPage: React.FC = () => {
             {area.number}. {area.title}
           </span>
         </nav>
+
+        <div className="mb-6">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate('/')}
+            className="-ml-2.5 gap-2 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors whitespace-nowrap"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Voltar para o início</span>
+          </Button>
+        </div>
 
         {/* Minimalist Switcher across the 6 Categories */}
         <div

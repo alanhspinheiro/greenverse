@@ -53,15 +53,28 @@ export const ServiceBreadcrumbHeader: React.FC<ServiceBreadcrumbHeaderProps> = (
       </nav>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-border/60">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="self-start -ml-2.5 gap-2 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors whitespace-nowrap"
-          onClick={() => navigate(`/categoria/${area.id}`)}
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Voltar para {area.badgeLabel}</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-1.5 self-start">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="-ml-2.5 gap-2 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors whitespace-nowrap"
+            onClick={() => navigate('/')}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Voltar para o início</span>
+          </Button>
+          <span className="text-border/80 hidden sm:inline" aria-hidden="true">
+            |
+          </span>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="gap-1.5 text-muted-foreground hover:text-primary hover:bg-primary/5 transition-colors whitespace-nowrap"
+            onClick={() => navigate(`/categoria/${area.id}`)}
+          >
+            <span>Voltar para {area.badgeLabel}</span>
+          </Button>
+        </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground tabular-nums">
           {group && (
